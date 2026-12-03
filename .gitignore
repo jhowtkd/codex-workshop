@@ -1,0 +1,22 @@
+# Generated build
+/dist/
+
+# Local hosting identity and credentials
+/.openai/
+.env
+.env.*
+!.env.example
+
+# Local dependencies, caches and operating-system files
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Local previews, private work captures and exports
+/_work/
+/screenshots/
+*.log
+*.tar.gz
+*.zip
