@@ -2,7 +2,7 @@
 
 Data: 03/12/2026. Destino: repositório privado `jhowtkd/codex-workshop`.
 
-O código V8 está versionado. Cinco imagens já tiveram envio confirmado. As 26 imagens abaixo ainda não foram incluídas no commit do GitHub. A apresentação publicada no Sites contém o conjunto completo.
+O código V9 está versionado. Cinco imagens já tiveram envio confirmado. As 26 imagens abaixo ainda não foram incluídas no commit do GitHub. A apresentação publicada no Sites contém o conjunto completo.
 
 A revisão automática rejeitou o envio de `assets/captures/04a-reasoning-effort.png`, citando possível conteúdo pessoal e necessidade de autorização específica para arquivo/destino. O envio das capturas foi interrompido. Uma tentativa anterior de enviar a ilustração `assets/v6/moon.png` também não teve confirmação antes de expirar.
 

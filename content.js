@@ -1,4 +1,4 @@
-/* Workshop V8: 35 cenas, 60 minutos. Revisão de 03/12/2026. */
+/* Workshop V9: 36 cenas, 60 minutos. Revisão de 03/12/2026. */
 window.WORKSHOP_NOTES = [
   {
     "id": 1,
@@ -8,7 +8,7 @@ window.WORKSHOP_NOTES = [
     "title": "Codex: anatomia de um agente",
     "kicker": "Masterclass / Conteúdo",
     "summary": "Como um pedido se transforma em trabalho observável.",
-    "notes": "Apresente o percurso de 60 minutos. A V8 tem 35 cenas, a citação de Matt Pocock, sua apresentação pessoal, a frase Codex como harness, modelos antes da interface e loop logo depois da arquitetura. A cena isolada de contexto foi retirada. As 17 capturas originais permanecem preservadas, mas os três estágios de prints de plugins saíram do palco para a demonstração ao vivo. O pet e o perfil do Dudu são os arquivos reais enviados por você. O bloco do Dudu usa relatos reais fornecidos pelo apresentador em 03/12/2026, com nomes de clientes e dados internos omitidos. Os demais exemplos interativos continuam didáticos. O laboratório real é uma página neutra do Workshop de agentes, com data A definir e formulário local sem envio. A coleta não incluiu teste visual do laboratório. O vídeo do DaVinci ainda será fornecido e pode ser carregado localmente na cena 23.",
+    "notes": "Apresente o percurso de 60 minutos. A V9 tem 36 cenas, a citação de Matt Pocock, sua apresentação pessoal, a frase Codex como harness, modelos antes da interface e loop logo depois da arquitetura. A cena isolada de contexto foi retirada. As 17 capturas originais permanecem preservadas, mas os três estágios de prints de plugins saíram do palco para a demonstração ao vivo. O pet e o perfil do Dudu são os arquivos reais enviados por você. O bloco do Dudu usa relatos reais fornecidos pelo apresentador em 03/12/2026, com nomes de clientes e dados internos omitidos. Os demais exemplos interativos continuam didáticos. O laboratório real é uma página neutra do Workshop de agentes, com data A definir e formulário local sem envio. A coleta não incluiu teste visual do laboratório. O vídeo do DaVinci ainda será fornecido e pode ser carregado localmente na cena 24. A cena Keep It Simple fecha o bloco de ambiente, após o loop, em um minuto.",
     "reveal": "Capa; citação de Matt Pocock; apresentação pessoal; pergunta à turma.",
     "sourceUrls": [
       "https://learn.chatgpt.com/docs/get-started-with-work",
@@ -220,7 +220,7 @@ window.WORKSHOP_NOTES = [
     "id": 15,
     "chapter": 3,
     "chapterTitle": "Ambiente",
-    "time": "28–31 min",
+    "time": "28–30 min",
     "title": "Uma volta no loop",
     "kicker": "A observação altera a próxima ação",
     "summary": "Uma ação produz um resultado; o resultado orienta a próxima ação.",
@@ -229,6 +229,23 @@ window.WORKSHOP_NOTES = [
     "sourceUrls": [
       "https://openai.com/index/unrolling-the-codex-agent-loop/",
       "https://developers.openai.com/api/docs/guides/function-calling"
+    ]
+  },
+  {
+    "id": 16,
+    "chapter": 3,
+    "chapterTitle": "Ambiente",
+    "time": "30–31 min",
+    "title": "Keep It Simple: mantenha isso simples",
+    "kicker": "Organize o trabalho",
+    "summary": "Uma frente de trabalho. Uma conversa. Comece com o Codex que você já tem.",
+    "notes": "No Grok Bot, você vê colegas com nome e função. No Codex, pode organizar conversas por frente: uma pesquisa, outra prepara o material, outra revisa. Para o trabalho local que estamos mostrando, você já pode começar aqui. Dê objetivo, contexto, ferramentas e uma entrega que consiga conferir. Acrescente estrutura quando o trabalho pedir. Esta é uma analogia de organização, não uma igualdade técnica: Bot tem identidade e contexto duráveis; uma thread é uma conversa. Memória, rotinas, infraestrutura local ou na nuvem e integrações diferem. A documentação não sustenta que Codex faça tudo que Grok Bot faz nem superioridade universal de inteligência ou liberdade. As interfaces desta cena são representações didáticas, não prints dos aplicativos.",
+    "reveal": "Compare a organização por Bots e por conversas. Depois, revele objetivo, contexto, ferramentas e entrega.",
+    "sourceUrls": [
+      "https://docs.grok.com/grok-bot/bots",
+      "https://docs.grok.com/grok-bot/faq",
+      "https://learn.chatgpt.com/docs/environments/modes",
+      "https://learn.chatgpt.com/docs/computer-use"
     ]
   },
   {
@@ -245,12 +262,12 @@ window.WORKSHOP_NOTES = [
       "https://learn.chatgpt.com/docs/plugins",
       "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt"
     ],
-    "id": 16,
+    "id": 17,
     "chapter": 4,
     "chapterTitle": "Procedimentos"
   },
   {
-    "id": 17,
+    "id": 18,
     "chapter": 4,
     "chapterTitle": "Procedimentos",
     "time": "32–34 min",
@@ -266,7 +283,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 18,
+    "id": 19,
     "chapter": 4,
     "chapterTitle": "Procedimentos",
     "time": "34–35 min",
@@ -281,7 +298,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 19,
+    "id": 20,
     "chapter": 4,
     "chapterTitle": "Procedimentos",
     "time": "35–36 min",
@@ -297,7 +314,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 20,
+    "id": 21,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "36–37:30 min",
@@ -313,7 +330,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 21,
+    "id": 22,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "37:30–39 min",
@@ -335,13 +352,13 @@ window.WORKSHOP_NOTES = [
     "sourceUrls": [
       "https://learn.chatgpt.com/docs/customization/computer-history"
     ],
-    "id": 22,
+    "id": 23,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "39–40 min"
   },
   {
-    "id": 23,
+    "id": 24,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "40–42 min",
@@ -357,7 +374,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 24,
+    "id": 25,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "42–44 min",
@@ -375,7 +392,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 25,
+    "id": 26,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "44–45:30 min",
@@ -403,7 +420,7 @@ window.WORKSHOP_NOTES = [
       "research/v8-dots.md",
       "https://www.aihero.dev/ai-coding-dictionary/harness"
     ],
-    "id": 26,
+    "id": 27,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "45:30–47 min"
@@ -417,7 +434,7 @@ window.WORKSHOP_NOTES = [
     "sourceUrls": [
       "research/v8-dots.md"
     ],
-    "id": 27,
+    "id": 28,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "47–48 min"
@@ -431,13 +448,13 @@ window.WORKSHOP_NOTES = [
     "sourceUrls": [
       "research/v8-dots.md"
     ],
-    "id": 28,
+    "id": 29,
     "chapter": 5,
     "chapterTitle": "Aplicações",
     "time": "48–51 min"
   },
   {
-    "id": 29,
+    "id": 30,
     "chapter": 6,
     "chapterTitle": "Execução",
     "time": "51–52 min",
@@ -454,7 +471,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 30,
+    "id": 31,
     "chapter": 6,
     "chapterTitle": "Execução",
     "time": "52–53 min",
@@ -471,7 +488,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 31,
+    "id": 32,
     "chapter": 6,
     "chapterTitle": "Execução",
     "time": "53–55 min",
@@ -488,7 +505,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 32,
+    "id": 33,
     "chapter": 7,
     "chapterTitle": "Continuidade",
     "time": "55–56 min",
@@ -504,7 +521,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 33,
+    "id": 34,
     "chapter": 7,
     "chapterTitle": "Continuidade",
     "time": "56–58 min",
@@ -519,7 +536,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 34,
+    "id": 35,
     "chapter": 7,
     "chapterTitle": "Continuidade",
     "time": "58–59 min",
@@ -535,7 +552,7 @@ window.WORKSHOP_NOTES = [
     ]
   },
   {
-    "id": 35,
+    "id": 36,
     "chapter": 7,
     "chapterTitle": "Continuidade",
     "time": "59–60 min",

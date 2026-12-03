@@ -1,8 +1,8 @@
 # Codex: anatomia de um agente
 
-> **Estado da cópia no GitHub:** o código V8 está disponível; 26 imagens aguardam conclusão do envio. A apresentação publicada no Sites está completa. Veja [IMAGENS-PENDENTES.md](IMAGENS-PENDENTES.md) para a lista e o motivo.
+> **Estado da cópia no GitHub:** o código V9 está disponível; 26 imagens aguardam conclusão do envio. A apresentação publicada no Sites está completa. Veja [IMAGENS-PENDENTES.md](IMAGENS-PENDENTES.md) para a lista e o motivo.
 
-Masterclass V8 da Conteúdo: **35 cenas, 60 minutos, 7 capítulos e 17 capturas originais preservadas**. A abertura aprovada permanece. A apresentação de Jhonatan inclui o print de uso enviado por ele. A família de modelos usa Lua, Terra, Sol e Astra; Dudu aparece com seu avatar e perfil reais, também enviados pelo apresentador.
+Masterclass V9 da Conteúdo: **36 cenas, 60 minutos, 7 capítulos e 17 capturas originais preservadas**. A abertura aprovada permanece. A apresentação de Jhonatan inclui o print de uso enviado por ele. A família de modelos usa Lua, Terra, Sol e Astra; Dudu aparece com seu avatar e perfil reais, também enviados pelo apresentador.
 
 Depois da capa, a frase de Matt Pocock, “the model is often not the variable — the harness is.”, introduz o tema ([AI Hero, Harness](https://www.aihero.dev/ai-coding-dictionary/harness)). A apresentação pessoal vem em seguida. A aula parte de uma pergunta ao público, separa Chat, LLM e agente e mostra como o Codex organiza a execução. O laboratório de evidências continua sendo a página neutra do **Workshop de agentes**, com data **A definir**. O bloco de Dudu reúne pedidos e resultados relatados pelo apresentador em 03/12/2026.
 
@@ -22,9 +22,9 @@ Abra `index.html` mantendo os arquivos da pasta juntos. Os exemplos do deck func
 
 Com botão em foco, espaço ativa o botão. Abra `roteiro-apresentador.html` em outra janela no segundo monitor para manter as falas fora do telão.
 
-### Vídeo local do DaVinci — cena 23
+### Vídeo local do DaVinci — cena 24
 
-Na cena 23, pressione **N** e use **Carregar vídeo do DaVinci** nas notas. Selecione o arquivo local e inicie a reprodução pelos controles do player. O percurso tem três etapas: **pedido, edição e revisão**.
+Na cena 24, pressione **N** e use **Carregar vídeo do DaVinci** nas notas. Selecione o arquivo local e inicie a reprodução pelos controles do player. O percurso tem três etapas: **pedido, edição e revisão**.
 
 A gravação ainda será fornecida pelo apresentador. Até selecionar um arquivo, a cena exibe uma composição editorial do fluxo. O player lê o arquivo escolhido na sessão, sem upload; recarregar a página exige selecioná-lo novamente. Ensaie o codec e o áudio com o arquivo da aula. Selecionar um vídeo local não o incorpora automaticamente à publicação.
 
@@ -34,15 +34,19 @@ A gravação ainda será fornecida pelo apresentador. Até selecionar um arquivo
 | --- | --- | --- |
 | Pergunta | 1–5 | 00–07 min |
 | Anatomia | 6–9 | 07–18 min |
-| Ambiente | 10–15 | 18–31 min |
-| Procedimentos | 16–19 | 31–36 min |
-| Aplicações | 20–28 | 36–51 min |
-| Execução | 29–31 | 51–55 min |
-| Continuidade | 32–35 | 55–60 min |
+| Ambiente | 10–16 | 18–31 min |
+| Procedimentos | 17–20 | 31–36 min |
+| Aplicações | 21–29 | 36–51 min |
+| Execução | 30–32 | 51–55 min |
+| Continuidade | 33–36 | 55–60 min |
 
-A família de modelos vem depois de **Quando falta uma peça**. A arquitetura da interface vem depois da comparação de modelos e antes de **Uma volta no loop**. A antiga cena isolada de contexto saiu da sequência. O mapa, as notas e o roteiro seguem esta ordem.
+A família de modelos vem depois de **Quando falta uma peça**. A arquitetura da interface vem depois da comparação de modelos e antes de **Uma volta no loop**. **Keep It Simple** vem logo depois do loop, das **30–31 min**; o loop ocupa **28–30 min**. A antiga cena isolada de contexto saiu da sequência. O mapa, as notas e o roteiro seguem esta ordem.
 
-## Mapa da V8
+## Keep It Simple
+
+A cena 16 compara a organização por Bots com a organização de frentes em conversas no Codex: pesquisar, preparar material e revisar. A orientação é começar com objetivo, contexto, ferramentas e uma entrega conferível, acrescentando estrutura quando necessário. As interfaces são representações didáticas. A analogia não estabelece equivalência total de recursos: identidade, memória, rotinas e infraestrutura podem diferir. Fontes e limites: [Keep It Simple](research/v9-keep-it-simple.md).
+
+## Mapa da V9
 
 | Cena | Conteúdo e condução |
 | --- | --- |
@@ -59,39 +63,40 @@ A família de modelos vem depois de **Quando falta uma peça**. A arquitetura da
 | 13 | Artificial Analysis: inteligência, custo por tarefa e fronteira de Pareto. |
 | 14 | Arquitetura da interface real: visão geral, composer, arquivos, modelo e esforço. |
 | 15 | Uma volta no loop: ação, retorno, verificação e próximo passo. |
-| 16–19 | Mapa de capacidades, Skills, Hooks e componentes dos Plugins. |
-| 20 | Apps: Canva, Drive e procura por MCP; a loja será mostrada ao vivo. |
-| 21–22 | Computer History com ícones e perguntas para encontrar, retomar, resumir e reaproveitar. |
-| 23 | Computer Use no DaVinci: pedido, edição e revisão, com vídeo local. |
-| 24 | Sites: pedido, página interativa e checklist. |
-| 25 | Dudu real: acompanhamento, portabilidade, contas conectadas e atividade. |
-| 26 | Pedidos reais: LEGO, Pokopia, Vinocrático e a frase de Matt Pocock. |
-| 27 | Pensar em voz alta: avatares, desejo, encontro real, signo e símbolo. |
-| 28 | Dudu na prática: nove eventos, alertas seletivos, esta aula e uma pergunta por voz. |
-| 29–31 | Pedido e plano, arquivo produzido e revisão do caso controlado. |
-| 32–33 | Memória recuperável e trabalho em várias frentes, com integração. |
-| 34–35 | Critérios de entrega e uma tarefa concreta para usar depois da aula. |
+| 16 | Keep It Simple: organizar uma frente por conversa, usando uma analogia de interface. |
+| 17–20 | Mapa de capacidades, Skills, Hooks e componentes dos Plugins. |
+| 21 | Apps: Canva, Drive e procura por MCP; a loja será mostrada ao vivo. |
+| 22–23 | Computer History com ícones e perguntas para encontrar, retomar, resumir e reaproveitar. |
+| 24 | Computer Use no DaVinci: pedido, edição e revisão, com vídeo local. |
+| 25 | Sites: pedido, página interativa e checklist. |
+| 26 | Dudu real: acompanhamento, portabilidade, contas conectadas e atividade. |
+| 27 | Pedidos reais: LEGO, Pokopia, Vinocrático e a frase de Matt Pocock. |
+| 28 | Pensar em voz alta: avatares, desejo, encontro real, signo e símbolo. |
+| 29 | Dudu na prática: nove eventos, alertas seletivos, esta aula e uma pergunta por voz. |
+| 30–32 | Pedido e plano, arquivo produzido e revisão do caso controlado. |
+| 33–34 | Memória recuperável e trabalho em várias frentes, com integração. |
+| 35–36 | Critérios de entrega e uma tarefa concreta para usar depois da aula. |
 
 Os títulos, falas, fontes e horários individuais ficam em `content.js` e no `roteiro-apresentador.html`. Ilustrações dos modelos não representam uma escala científica de capacidade. Os dados do perfil são os exibidos no print fornecido por Jhonatan: não foram recalculados nem convertidos em medida de produtividade.
 
 ## Capturas e material fornecido
 
-Os **17 PNGs originais da V5** pertencem à coleta de 02/12/2026 no ChatGPT para macOS (Codex), versão 26.1123.92249. A V8 preserva os arquivos e os limites documentados em [assets/captures/collection.json](assets/captures/collection.json).
+Os **17 PNGs originais da V5** pertencem à coleta de 02/12/2026 no ChatGPT para macOS (Codex), versão 26.1123.92249. A V9 preserva os arquivos e os limites documentados em [assets/captures/collection.json](assets/captures/collection.json).
 
 | Uso | Cena | Capturas |
 | --- | --- | --- |
 | Arquitetura da interface | 14 | 01, 02, 03, 04, 04a |
-| Computer History | 21 | 17 |
-| Pedido e plano | 29 | 05, 06, 07 |
-| Execução e arquivo | 30 | 08, 09, 11 |
-| Revisão e correção | 31 | 13, 14 |
+| Computer History | 22 | 17 |
+| Pedido e plano | 30 | 05, 06, 07 |
+| Execução e arquivo | 31 | 08, 09, 11 |
+| Revisão e correção | 32 | 13, 14 |
 | Preservadas no acervo, fora do palco | — | 16, 16a, 16b: catálogo, Canva e busca CapCut |
 
 As imagens registram estados reais, não uma sessão ao vivo. A captura 03 mostra o seletor nativo de arquivos; não prova anexação. A 05 mostra leitura por comandos. A 06 é o pedido refeito após a atualização, ainda pronto para envio. O plano da 07 é texto corrido. A dica da 04a não foi ativada. A 17 mostra History ligado e uma atividade neutra, sem consulta executada.
 
 As prévias 10, 12 e 15 e a demonstração 18 de Computer Use ficaram bloqueadas na coleta original. Sites foi omitido por mostrar projetos privados. A coleta antiga não localizou uma superfície própria de Dots; **o avatar e o perfil do Dudu agora vêm dos anexos enviados por Jhonatan**, uma fonte posterior e distinta. O enquadramento do perfil mantém as áreas pessoais fora da região apresentada.
 
-O print de uso, o avatar do Dudu e seu perfil são imagens fornecidas pelo apresentador. Os casos das cenas 26–28 são relatos fornecidos pelo apresentador em 03/12/2026, sem reexecução nesta revisão. Nenhuma agenda, mensagem, conta conectada ou automação foi alterada para produzir o material.
+O print de uso, o avatar do Dudu e seu perfil são imagens fornecidas pelo apresentador. Os casos das cenas 27–29 são relatos fornecidos pelo apresentador em 03/12/2026, sem reexecução nesta revisão. Nenhuma agenda, mensagem, conta conectada ou automação foi alterada para produzir o material.
 
 ## O caso controlado
 
@@ -99,19 +104,19 @@ A versão inicial já tinha rótulos. Para o exercício, o rótulo E-mail foi re
 
 As duas versões finais recebidas já contêm a correção e são idênticas; não constituem um antes/depois visual. O formulário está visível, e o código intercepta o envio e mostra uma confirmação simulada. **A interação não foi testada no navegador.** Os cliques dos exemplos próprios do deck não comprovam o comportamento do laboratório.
 
-A cena 34 distingue arquivo entregue, teste visual pendente, limite preservado e próximo passo claro. O formulário que abre pelo CTA na cena de Sites é uma variação didática. O laboratório recebido não foi publicado nem teve o formulário enviado nesta revisão.
+A cena 35 distingue arquivo entregue, teste visual pendente, limite preservado e próximo passo claro. O formulário que abre pelo CTA na cena de Sites é uma variação didática. O laboratório recebido não foi publicado nem teve o formulário enviado nesta revisão.
 
 ## Apps, History, Sites e Dudu
 
 **Apps** mostra Canva, Drive e procura por um MCP oficial. As três capturas da loja saíram do palco para dar lugar à demonstração ao vivo. O acervo preservado indica Canva instalado/listado e uma busca CapCut sem resultado naquela conta e filtro; não prova conexão ativa nem indisponibilidade universal.
 
-**Computer History** liga atividades das fontes escolhidas em uma timeline. A cena 22 traz perguntas concretas: onde estava uma referência, onde o trabalho parou, o que foi feito no dia e se uma rotina recorrente pode virar uma skill ou automação. Os registros ajudam a localizar a fonte, que precisa ser consultada para conferir o estado atual. Timeline e respostas são ilustrativas.
+**Computer History** liga atividades das fontes escolhidas em uma timeline. A cena 23 traz perguntas concretas: onde estava uma referência, onde o trabalho parou, o que foi feito no dia e se uma rotina recorrente pode virar uma skill ou automação. Os registros ajudam a localizar a fonte, que precisa ser consultada para conferir o estado atual. Timeline e respostas são ilustrativas.
 
 **Sites** mantém a página e a checklist interativas. A apresentação é um Site publicado; o laboratório da coleta é separado e continua sem publicação. A lista privada de Sites não faz parte dos exemplos.
 
-**Dudu** é o dot de Jhonatan, apresentado pelo avatar verde de gravata-borboleta e pelo perfil fornecido. A cena 25 explica acompanhamento, persistência, proatividade e a possibilidade de continuar por dispositivos e canais compatíveis. Conversas de canais diferentes mantêm seus próprios fios. Múltiplas contas dependem do suporte do app e da conexão; Gmail e Google Calendar são os exemplos documentados.
+**Dudu** é o dot de Jhonatan, apresentado pelo avatar verde de gravata-borboleta e pelo perfil fornecido. A cena 26 explica acompanhamento, persistência, proatividade e a possibilidade de continuar por dispositivos e canais compatíveis. Conversas de canais diferentes mantêm seus próprios fios. Múltiplas contas dependem do suporte do app e da conexão; Gmail e Google Calendar são os exemplos documentados.
 
-As cenas 26–28 partem de relatos fornecidos por Jhonatan em **03/12/2026**:
+As cenas 27–29 partem de relatos fornecidos por Jhonatan em **03/12/2026**:
 
 - **Pedidos do dia a dia:** um lembrete sobre peças de LEGO, uma dúvida no Pokopia, a origem do vinho para o primeiro Reels do Vinocrático e a busca pela frase de Matt Pocock que abre esta aula.
 - **Pensar em voz alta:** uma conversa sobre avatares e padrões de desejo, o encontro real e a diferença entre signo e símbolo. É uma reflexão pessoal, apresentada como percurso de conversa.
@@ -149,18 +154,19 @@ O índice é composto, não porcentagem de acerto. O custo foi medido nas tarefa
 
 ## Materiais e atualização
 
-- `content.js`: notas, tempos, títulos e fontes das 35 cenas.
+- `content.js`: notas, tempos, títulos e fontes das 36 cenas.
 - `roteiro-apresentador.html`: roteiro sincronizado, com impressão pelo navegador.
 - `manual-web.html`: prática, prompts, tarifas, benchmark e apoio do apresentador.
 - `assets/captures/`: 17 PNGs originais e manifesto `collection.json`.
 - `assets/v7/`: materiais da revisão final, incluindo imagens fornecidas pelo apresentador.
-- `research/model-comparison-v6.json`: snapshot das tarifas e do benchmark usado na V7.
+- `research/model-comparison-v6.json`: snapshot das tarifas e do benchmark usado na apresentação.
 - `research/v7-history.md`, `research/v7-dots.md` e `research/v7-pareto.md`: fontes e critérios dos recursos.
 - `research/v8-dots.md`: proveniência e limites dos relatos fornecidos pelo apresentador em 03/12/2026.
+- `research/v9-keep-it-simple.md`: analogia de organização por frente, fontes e limites da comparação de interfaces.
 - `capture-brief.md`: preparação de outra coleta.
 - `design-tokens.json` e `image-prompts-v6.md`: direção visual e registro das ilustrações anteriores.
 
-Confira a ordem das 35 cenas e a duração de 60 minutos após uma mudança editorial. O desenvolvimento local e a organização dos arquivos estão descritos abaixo.
+Confira a ordem das 36 cenas e a duração de 60 minutos após uma mudança editorial. O desenvolvimento local e a organização dos arquivos estão descritos abaixo.
 
 Fontes: [Codex](https://learn.chatgpt.com/docs), [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [Computer History](https://learn.chatgpt.com/docs/customization/computer-history), [Computer Use](https://learn.chatgpt.com/docs/computer-use), [Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), [OpenAI API](https://developers.openai.com/api/docs/pricing), [Claude API](https://platform.claude.com/docs/en/about-claude/pricing) e [metodologia Artificial Analysis](https://artificialanalysis.ai/methodology/intelligence-benchmarking).
 
