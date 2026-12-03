@@ -1,0 +1,29 @@
+/* V7: final review, presenter opening and the Codex harness illustration. */
+.presenter-scene h2{font-size:72px;margin-bottom:27px}
+.presenter-v7-intro{display:grid;grid-template-columns:1fr 530px;gap:80px;align-items:center;height:470px}
+.presenter-v7-intro[hidden],.presenter-v7-proof[hidden],.presenter-v7-source[hidden],.choice-v7-answer[hidden]{display:none}
+.presenter-v7-copy>p{font-size:51px;line-height:1.17;letter-spacing:-.045em;max-width:810px}
+.presenter-v7-copy>span{display:block;margin-top:29px;font-size:25px;color:var(--muted)}
+.presenter-v7-copy>strong{display:block;font-size:28px;font-weight:400;color:var(--accent);margin-top:32px}
+.presenter-v7-portrait{position:relative;width:350px;height:350px;border-radius:50%;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #b5c8f145,0 0 100px #d7ff630a}
+.presenter-v7-portrait img{position:absolute;width:3480px;max-width:none;height:auto;left:-1560px;top:-150px}
+.presenter-v7-proof{margin:0;width:1456px;height:495px;overflow:hidden;background:#181818;border:1px solid #ffffff1c;border-radius:12px}
+.presenter-v7-proof>img{width:100%;height:100%;object-fit:contain;display:block}
+.presenter-v7-source{position:absolute;left:72px;bottom:98px;font-size:17px;color:var(--muted)}
+.codex-harness-v7-copy{position:relative;z-index:2;width:650px;margin-top:74px}
+.codex-harness-scene .codex-harness-v7-copy h2{font-size:110px;line-height:1;letter-spacing:-.065em;margin:0 0 34px}
+.codex-harness-v7-copy>p{font-size:47px;line-height:1.15;letter-spacing:-.04em;color:#bfc9d6}
+.codex-harness-v7-art{position:absolute;right:-18px;top:190px;width:900px;height:600px;object-fit:contain;filter:drop-shadow(0 20px 50px #0007);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent),linear-gradient(0deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.codex-harness-v7-caption{position:absolute;left:72px;bottom:105px;font-size:22px;color:var(--muted)}
+.choice-v7-answer{display:flex;align-items:center;gap:20px;border-top:1px solid #d7ff633d;padding-top:12px;margin-top:20px;min-height:92px}
+.choice-v7-answer img{width:86px;height:86px;object-fit:contain;flex:none}
+.choice-card .choice-v7-answer strong{font-size:26px;line-height:1.2;padding:0;margin:0;border:0;background:none;color:var(--accent)}
+.choice-card:has(.choice-v7-answer) h3{min-height:152px}
+.harness-quote-v7{margin:49px 0 33px;font-size:119px;line-height:1.04;letter-spacing:-.065em;font-weight:400}
+.harness-quote-v7>span,.harness-quote-v7>strong{display:block;white-space:nowrap}
+.harness-quote-v7>strong{color:var(--accent);font-weight:400}
+.harness-quote-v7-translation{font-size:30px;letter-spacing:-.025em;color:#bfc9d6;margin-top:30px}
+.harness-quote-v7-credit{display:flex;gap:28px;align-items:baseline;margin-top:38px;font-size:23px}
+.harness-quote-v7-credit>strong{font-weight:400}
+.harness-quote-v7-credit>a{font-size:18px;color:var(--muted);text-decoration-color:#ffffff40}
+@media(prefers-reduced-motion:reduce){.codex-harness-v7-art{animation:none}}

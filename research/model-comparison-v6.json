@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0",
+  "verified_on": "2026-12-02",
+  "timezone": "America/Sao_Paulo",
+  "retrieval_note": "Páginas oficiais de preços e páginas canônicas de modelos da Artificial Analysis abertas em 02/12/2026. Valores de snippets antigos descartados.",
+  "slide_12": {
+    "title": "Tarifas por 1 milhão de tokens",
+    "columns": [
+      "Modelo",
+      "Entrada",
+      "Saída"
+    ],
+    "currency": "USD",
+    "unit": "USD per 1,000,000 tokens",
+    "basis": "API direta, Standard, entrada sem cache, contexto curto",
+    "common_comparison_prompt_tokens_max": 100000,
+    "footnote_short": "API Standard · US$/1M tokens · entrada sem cache · contexto curto · 02/12/2026",
+    "remove_from_stage": [
+      "Calculadora R$50",
+      "Conversão cambial",
+      "Quantidade estimada de tarefas por saldo"
+    ],
+    "does_not_represent": [
+      "Preço de assinatura ChatGPT ou Claude",
+      "Consumo em créditos do Codex",
+      "Custo de ferramentas, hospedagem, impostos ou condições comerciais"
+    ]
+  },
+  "aa_dataset": {
+    "publisher": "Artificial Analysis",
+    "metric_name": "Artificial Analysis Intelligence Index",
+    "version": "5.0.2",
+    "selected_effort": "max",
+    "selected_effort_note": "Usar a variante Max de cada modelo. Max não representa orçamento computacional idêntico entre fornecedores.",
+    "cost_metric_name": "Cost per Intelligence Index task",
+    "cost_unit": "USD per Intelligence Index task",
+    "cost_definition": "Média ponderada por avaliação: custo dos tokens de entrada, cache hit, cache write, raciocínio e resposta dividido pelo número de tarefas da avaliação; combinação pelos pesos do Intelligence Index.",
+    "cache_note": "AA usa contagens de tokens reportadas pelas APIs quando disponíveis e medições atuais de taxa típica de cache. Não representa uma cotação para uma tarefa particular do usuário.",
+    "methodology_source_ids": [
+      "aa-methodology",
+      "aa-cost-definition",
+      "aa-cache-method"
+    ],
+    "category_weights": {
+      "knowledge_work": 0.25,
+      "coding": 0.25,
+      "science": 0.25,
+      "general": 0.25
+    },
+    "evaluations": [
+      "AA-Briefcase v1.1",
+      "AutomationBench-AA",
+      "GDP.pdf",
+      "FrontierCode-AA 2.0",
+      "Terminal-Bench 4.1",
+      "AA-Omniscience v1.1",
+      "HLE-Diamond",
+      "CritPt v2 (Hard Subset)",
+      "Terminal-Bench-Science 0.1"
+    ],
+    "interpretation_limits": [
+      "O índice é uma medida composta, não porcentagem de acerto nem garantia para toda tarefa.",
+      "A suíte é principalmente textual e em inglês; não mede todas as capacidades ou qualidade em português.",
+      "O custo é por tarefa da suíte, não por tarefa concluída com sucesso nem por trabalho do usuário.",
+      "Sonnet, Opus e Fable usam a configuração rotulada Default Fallback pela AA. Não omitir esse rótulo.",
+      "Não misturar valores da versão 5.0.1 do blog de lançamento com esta série 5.0.2.",
+      "Os valores são os publicados e arredondados pela AA; não recalcular custo por tarefa a partir da tarifa por token."
+    ],
+    "blended_price_note": "Campo auxiliar opcional: preço combinado publicado pela AA, ponderação 7:2:1 de cache hit/entrada sem cache/saída. É preço por 1M tokens; não é custo por tarefa. A cena 13 solicitada não precisa usar este campo.",
+    "unavailable_fields": {
+      "custom_user_task_cost_usd": null,
+      "confidence_intervals": null,
+      "fallback_usage_by_task": null
+    },
+    "unavailable_reason": "Esses dados não foram publicados/recuperados nas fontes consultadas; não inferir a partir dos tokens ou da nota Default Fallback."
+  },
+  "models": [
+    {
+      "id": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "pricing": {
+        "input_usd_per_1m": 0.1,
+        "output_usd_per_1m": 0.5,
+        "cached_input_usd_per_1m": 0.01,
+        "tier": "standard",
+        "source_id": "openai-luna",
+        "context_condition": {
+          "short_input_max_tokens": 272000,
+          "long_input_threshold_operator": ">",
+          "long_input_multiplier": 2,
+          "long_output_multiplier": 1.5,
+          "note": "As taxas maiores se aplicam à requisição inteira acima do limiar.",
+          "source_id": "openai-luna"
+        }
+      },
+      "aa": {
+        "intelligence_index": 28,
+        "benchmark_cost_per_task_usd": 0.15,
+        "blended_usd_per_1m_tokens_published": 0.077,
+        "effort": "max",
+        "variant_label": "Max",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-luna",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "pricing": {
+        "input_usd_per_1m": 1,
+        "output_usd_per_1m": 5,
+        "cached_input_usd_per_1m": 0.05,
+        "tier": "standard",
+        "source_id": "openai-terra",
+        "context_condition": {
+          "short_input_max_tokens": 272000,
+          "long_input_threshold_operator": ">",
+          "long_input_multiplier": 2,
+          "long_output_multiplier": 1.5,
+          "note": "As taxas maiores se aplicam à requisição inteira acima do limiar.",
+          "source_id": "openai-terra"
+        }
+      },
+      "aa": {
+        "intelligence_index": 51,
+        "benchmark_cost_per_task_usd": 0.96,
+        "blended_usd_per_1m_tokens_published": 0.73,
+        "effort": "max",
+        "variant_label": "Max",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-terra",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "pricing": {
+        "input_usd_per_1m": 2,
+        "output_usd_per_1m": 10,
+        "cached_input_usd_per_1m": 0.1,
+        "tier": "standard",
+        "source_id": "openai-sol",
+        "context_condition": {
+          "short_input_max_tokens": 272000,
+          "long_input_threshold_operator": ">",
+          "long_input_multiplier": 2,
+          "long_output_multiplier": 1.5,
+          "note": "As taxas maiores se aplicam à requisição inteira acima do limiar.",
+          "source_id": "openai-sol"
+        }
+      },
+      "aa": {
+        "intelligence_index": 57,
+        "benchmark_cost_per_task_usd": 1.01,
+        "blended_usd_per_1m_tokens_published": 1.47,
+        "effort": "max",
+        "variant_label": "Max",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-sol",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "pricing": {
+        "input_usd_per_1m": 8,
+        "output_usd_per_1m": 40,
+        "cached_input_usd_per_1m": 0.4,
+        "tier": "standard",
+        "source_id": "openai-astra",
+        "context_condition": {
+          "short_input_max_tokens": 272000,
+          "long_input_threshold_operator": ">",
+          "long_input_multiplier": 2,
+          "long_output_multiplier": 1.5,
+          "note": "As taxas maiores se aplicam à requisição inteira acima do limiar.",
+          "source_id": "openai-astra"
+        }
+      },
+      "aa": {
+        "intelligence_index": 62,
+        "benchmark_cost_per_task_usd": 4,
+        "blended_usd_per_1m_tokens_published": 5.88,
+        "effort": "max",
+        "variant_label": "Max",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-astra",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "pricing": {
+        "input_usd_per_1m": 0.1,
+        "output_usd_per_1m": 0.5,
+        "cached_input_usd_per_1m": 0.01,
+        "tier": "standard",
+        "source_id": "anthropic-pricing",
+        "context_condition": {
+          "short_input_max_tokens": 100000,
+          "long_input_threshold_operator": ">",
+          "long_input_usd_per_1m": 0.5,
+          "long_output_usd_per_1m": 2.5,
+          "note": "Limiar conta toda a entrada, inclusive cache; taxa maior vale para a requisição inteira.",
+          "source_id": "anthropic-long-context"
+        }
+      },
+      "aa": {
+        "intelligence_index": 37,
+        "benchmark_cost_per_task_usd": 0.41,
+        "blended_usd_per_1m_tokens_published": 0.077,
+        "effort": "max",
+        "variant_label": "Max",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-haiku",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "pricing": {
+        "input_usd_per_1m": 2,
+        "output_usd_per_1m": 10,
+        "cached_input_usd_per_1m": 0.1,
+        "tier": "standard",
+        "source_id": "anthropic-pricing",
+        "context_condition": {
+          "long_context_surcharge": false,
+          "note": "Claude 4.6+ exceto Haiku 5.5 mantém tarifa padrão na janela de 1M.",
+          "source_id": "anthropic-long-context"
+        }
+      },
+      "aa": {
+        "intelligence_index": 55,
+        "benchmark_cost_per_task_usd": 10.02,
+        "blended_usd_per_1m_tokens_published": 1.47,
+        "effort": "max",
+        "variant_label": "Max, Default Fallback",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-sonnet",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "pricing": {
+        "input_usd_per_1m": 4,
+        "output_usd_per_1m": 20,
+        "cached_input_usd_per_1m": 0.2,
+        "tier": "standard",
+        "source_id": "anthropic-pricing",
+        "context_condition": {
+          "long_context_surcharge": false,
+          "note": "Claude 4.6+ exceto Haiku 5.5 mantém tarifa padrão na janela de 1M.",
+          "source_id": "anthropic-long-context"
+        }
+      },
+      "aa": {
+        "intelligence_index": 59,
+        "benchmark_cost_per_task_usd": 10.04,
+        "blended_usd_per_1m_tokens_published": 2.94,
+        "effort": "max",
+        "variant_label": "Max, Default Fallback",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-opus",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "pricing": {
+        "input_usd_per_1m": 8,
+        "output_usd_per_1m": 40,
+        "cached_input_usd_per_1m": 0.2,
+        "tier": "standard",
+        "source_id": "anthropic-pricing",
+        "context_condition": {
+          "long_context_surcharge": false,
+          "note": "Claude 4.6+ exceto Haiku 5.5 mantém tarifa padrão na janela de 1M.",
+          "source_id": "anthropic-long-context"
+        }
+      },
+      "aa": {
+        "intelligence_index": 65,
+        "benchmark_cost_per_task_usd": 26.54,
+        "blended_usd_per_1m_tokens_published": 5.74,
+        "effort": "max",
+        "variant_label": "Max, Default Fallback",
+        "benchmark_version": "5.0.2",
+        "source_id": "aa-fable",
+        "metric_source_section": "Model summary / Comparison summary",
+        "data_status": "verified_published",
+        "custom_user_task_cost_usd": null
+      }
+    }
+  ],
+  "chart_config": {
+    "slide_13_title": "Inteligência e custo nas tarefas do benchmark",
+    "views": [
+      {
+        "id": "intelligence",
+        "title": "Índice de inteligência",
+        "value_path": "aa.intelligence_index",
+        "axis_label": "Artificial Analysis Intelligence Index v5.0.2",
+        "higher_is_better": true,
+        "unit": "pontos",
+        "scale": "linear",
+        "recommended_domain": [
+          0,
+          70
+        ]
+      },
+      {
+        "id": "benchmark_cost",
+        "title": "Custo por tarefa do benchmark",
+        "value_path": "aa.benchmark_cost_per_task_usd",
+        "axis_label": "US$ por tarefa do Intelligence Index",
+        "higher_is_better": false,
+        "unit": "USD",
+        "scale": "linear",
+        "note": "Se usar escala log em barras, explicitar; não desenhar barras partindo de zero em escala log."
+      },
+      {
+        "id": "scatter",
+        "title": "Inteligência × custo por tarefa",
+        "x_path": "aa.benchmark_cost_per_task_usd",
+        "y_path": "aa.intelligence_index",
+        "x_label": "US$ por tarefa do benchmark — escala log",
+        "y_label": "Intelligence Index v5.0.2",
+        "x_scale": "log10",
+        "x_recommended_domain": [
+          0.1,
+          30
+        ],
+        "x_ticks": [
+          0.1,
+          0.3,
+          1,
+          3,
+          10,
+          30
+        ],
+        "y_scale": "linear",
+        "y_recommended_domain": [
+          0,
+          70
+        ],
+        "direction_note": "Mais alto: maior índice. Mais à esquerda: menor custo no benchmark."
+      }
+    ],
+    "point_size": "constant",
+    "group_by": "provider",
+    "tooltip_fields": [
+      "label",
+      "aa.variant_label",
+      "aa.intelligence_index",
+      "aa.benchmark_cost_per_task_usd",
+      "aa.benchmark_version"
+    ],
+    "footer": "Artificial Analysis v5.0.2 · Max · Sonnet/Opus/Fable: Default Fallback · 02/12/2026",
+    "prohibited_derived_metric": "Não derivar índice por dólar nem chamar preço de tokens de custo por tarefa."
+  },
+  "sources": [
+    {
+      "id": "openai-luna",
+      "title": "GPT-6 Luna — API model pricing",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn796173065view0\"}}"
+    },
+    {
+      "id": "openai-terra",
+      "title": "GPT-6.1 Terra — API model pricing",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn796173065view1\"}}"
+    },
+    {
+      "id": "openai-sol",
+      "title": "GPT-6.2 Sol — API model pricing",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn796173065view2\"}}"
+    },
+    {
+      "id": "openai-astra",
+      "title": "GPT-6.2 Astra — API model pricing",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn796173065view3\"}}"
+    },
+    {
+      "id": "anthropic-pricing",
+      "title": "Pricing — Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn996106974view1\"}}"
+    },
+    {
+      "id": "anthropic-long-context",
+      "title": "Pricing — Long context pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn169985828view4\"}}"
+    },
+    {
+      "id": "aa-luna",
+      "title": "GPT-6 Luna — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn491852878view0\"}}"
+    },
+    {
+      "id": "aa-terra",
+      "title": "GPT-6.1 Terra — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn491852878view1\"}}"
+    },
+    {
+      "id": "aa-sol",
+      "title": "GPT-6.2 Sol — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn491852878view2\"}}"
+    },
+    {
+      "id": "aa-astra",
+      "title": "GPT-6.2 Astra — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn491852878view3\"}}"
+    },
+    {
+      "id": "aa-haiku",
+      "title": "Claude Haiku 5.5 — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn937664532view0\"}}"
+    },
+    {
+      "id": "aa-sonnet",
+      "title": "Claude Sonnet 5.5 — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn937664532view1\"}}"
+    },
+    {
+      "id": "aa-opus",
+      "title": "Claude Opus 5.5 — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn937664532view2\"}}"
+    },
+    {
+      "id": "aa-fable",
+      "title": "Claude Fable 5.2 — Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn937664532view3\"}}"
+    },
+    {
+      "id": "aa-methodology",
+      "title": "Intelligence Benchmarking — version 5.0.2",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn687570934view0\"}}"
+    },
+    {
+      "id": "aa-cost-definition",
+      "title": "Weighted average cost per Intelligence Index task",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra#cost",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn707383270view2\"}}"
+    },
+    {
+      "id": "aa-cache-method",
+      "title": "Benchmark cost and live cache measurements",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#general-testing-parameters",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn707383270view0\"}}"
+    },
+    {
+      "id": "openai-launch",
+      "title": "Conheça o GPT-6.2 Astra e Sol — historical launch comparison",
+      "url": "https://openai.com/pt-BR/index/introducing-gpt-6-2-astra-sol/",
+      "accessed_on": "2026-12-02",
+      "citation_markup": "genui{\"citation\":{\"ref\":\"turn834034257view1\"}}"
+    }
+  ]
+}
+

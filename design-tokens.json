@@ -1,0 +1,247 @@
+{
+  "name": "Conteúdo / Masterclass Codex",
+  "version": "2.0.0",
+  "language": "pt-BR",
+  "purpose": "Apresentação ao vivo Codex: anatomia de um agente. Decomposição progressiva do harness e execução demonstrada na própria cena.",
+  "brandPolicy": {
+    "origin": "Estilo original da masterclass da Conteúdo, inspirado em espaço, instrumentos de observação e contraste editorial.",
+    "relationshipToOpenAI": "Não constitui um guia de marca, identidade visual oficial ou certificação da OpenAI.",
+    "productInterface": "Representações didáticas devem ser identificadas. Recursos reais devem usar fontes oficiais ou a interface disponível na conta da aula.",
+    "typographyAndLogos": "Não inventar logotipos oficiais. Usar texto e ícones funcionais consistentes."
+  },
+  "color": {
+    "space-dark": {
+      "$type": "color",
+      "$value": "#08090b",
+      "role": "Fundo espacial, capa, encerramento e superfícies de demonstração."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "#f1f2ee",
+      "role": "Fundo editorial, documentos e áreas de leitura."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#d7ff63",
+      "role": "Estado ativo, foco narrativo e ações principais."
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#8b8d91",
+      "role": "Metadados em fundos escuros; verificar contraste em fundos claros."
+    },
+    "ice": {
+      "$type": "color",
+      "$value": "#b5c8f1",
+      "role": "Luz secundária, seleção de interface e visualização de contexto."
+    },
+    "paper-text": {
+      "$type": "color",
+      "$value": "#08090b",
+      "role": "Texto sobre paper ou accent."
+    },
+    "dark-text": {
+      "$type": "color",
+      "$value": "#f5f1e9",
+      "role": "Texto principal sobre space-dark."
+    },
+    "paper-muted": {
+      "$type": "color",
+      "$value": "#606368",
+      "role": "Texto secundário legível sobre paper."
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": [
+        "Arial",
+        "Helvetica",
+        "sans-serif"
+      ],
+      "loading": "Somente fontes instaladas no sistema. Nenhuma dependência externa."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Consolas",
+        "monospace"
+      ]
+    },
+    "weight": {
+      "display": 600,
+      "title": 650,
+      "body": 400,
+      "label": 600
+    },
+    "screenScale": {
+      "hero": "190px",
+      "title": "58–66px",
+      "body": "24–30px",
+      "label": "15–18px",
+      "metadata": "14px"
+    },
+    "tracking": {
+      "display": "-0.06em",
+      "title": "-0.035em",
+      "body": "-0.015em",
+      "label": "0.12em"
+    },
+    "lineHeight": {
+      "display": 0.98,
+      "title": 1.08,
+      "body": 1.45,
+      "notes": 1.65
+    }
+  },
+  "spacing": {
+    "unit": "4px",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "scenePadding": "clamp(24px, 4vw, 72px)",
+    "contentMaxWidth": "1600px"
+  },
+  "shape": {
+    "panelRadius": "16px",
+    "buttonRadius": "999px",
+    "documentRadius": "3px",
+    "borderWidth": "1px",
+    "borderDark": "rgba(245, 241, 233, 0.16)",
+    "borderLight": "rgba(8, 9, 11, 0.16)"
+  },
+  "motion": {
+    "scene": {
+      "duration": "600ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "enter": {
+        "opacity": [
+          0,
+          1
+        ],
+        "translateY": [
+          "24px",
+          "0px"
+        ]
+      },
+      "exit": {
+        "opacity": [
+          1,
+          0
+        ],
+        "translateY": [
+          "0px",
+          "-12px"
+        ]
+      }
+    },
+    "reveal": {
+      "duration": "600ms",
+      "stagger": "90ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "opacity": [
+        0,
+        1
+      ],
+      "translateY": [
+        "18px",
+        "0px"
+      ]
+    },
+    "perspective": {
+      "method": "CSS transform",
+      "perspective": "1400px",
+      "maxRotateX": "2deg",
+      "maxRotateY": "3deg",
+      "maxTranslate": "8px",
+      "returnDuration": "600ms",
+      "intent": "Paralaxe discreta em imagens e painéis, preservando a legibilidade da interface."
+    },
+    "ambient": {
+      "duration": "18s",
+      "iteration": "infinite",
+      "easing": "ease-in-out",
+      "maxTranslateY": "12px",
+      "maxRotate": "2deg",
+      "scope": "Somente elementos decorativos."
+    },
+    "reducedMotion": {
+      "mediaQuery": "prefers-reduced-motion: reduce",
+      "sceneDuration": "0ms",
+      "revealStagger": "0ms",
+      "perspective": "none",
+      "ambient": "none",
+      "scrollBehavior": "auto"
+    },
+    "interactionRule": "Espaço avança uma etapa do diagrama ou da interface. Setas reversíveis. A interatividade muda a estrutura, o fluxo ou a consequência visível."
+  },
+  "imagery": {
+    "generation": "Raster criado por geração de imagem para compor esta apresentação.",
+    "interfaceRule": "Texto, tabelas, diagramas exatos e controles da interface permanecem elementos HTML legíveis e acessíveis.",
+    "overlay": "Gradientes CSS podem proteger o contraste. Evitar texto informativo incorporado à imagem.",
+    "assets": [
+      {
+        "token": "image.hero",
+        "fileName": "orbital-hero.png",
+        "role": "Imagem principal espacial para capa e entrada no tema. Atua como cenário com área de respiro para o título.",
+        "placement": "Capa; reutilização discreta no encerramento.",
+        "alt": "Composição espacial com formas orbitais e iluminação suave.",
+        "decorative": true
+      },
+      {
+        "token": "image.agent",
+        "fileName": "agent-carousel.png",
+        "role": "Ilustração da analogia do carrossel, conectando modelo, harness, memória e humano.",
+        "placement": "Ativo complementar da direção visual inicial. A V2 usa um diagrama interativo para decompor o harness.",
+        "alt": "Ilustração de um carrossel usado como analogia para os componentes de um agente.",
+        "decorative": false
+      },
+      {
+        "token": "image.orbital-token",
+        "fileName": "orbital-token.png",
+        "role": "Objeto orbital de apoio para transições, marcadores de capítulo e composição espacial.",
+        "placement": "Interlúdios e detalhes de navegação, sem competir com a interface do Codex.",
+        "alt": "Elemento orbital decorativo.",
+        "decorative": true
+      }
+    ]
+  },
+  "accessibility": {
+    "interfaceText": "Manter textos demonstrados legíveis no telão; ampliar a região em discussão.",
+    "controls": "Foco de teclado visível e nomes acessíveis.",
+    "images": "Imagem decorativa recebe alt vazio na implementação. Conteúdo informativo recebe descrição contextual.",
+    "motion": "Respeitar reduced motion e evitar flashes.",
+    "information": "Não usar somente cor para diferenciar estados, fontes ou pendências."
+  },
+  "presentation": {
+    "scenes": 19,
+    "durationMinutes": 60,
+    "canvas": [
+      1600,
+      900
+    ],
+    "chapters": [
+      "Anatomia",
+      "Ambiente",
+      "Procedimentos",
+      "Execução",
+      "Continuidade"
+    ],
+    "clientExamples": false,
+    "modules": [
+      "HarnessLab: anatomy, loop, failure",
+      "CodexStage: anatomy, brief, execution, verification"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b">
+<meta name="description" content="Codex: anatomia de um agente. Apresentação interativa: agentes, harness, modelos, Apps, Computer History, Computer Use, Sites e Dots.">
+<title>Codex · Anatomia de um agente</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/orbital-hero.png" as="image">
+<link rel="stylesheet" href="styles.css?v=20261203-8"><link rel="stylesheet" href="revision.css?v=20261203-8"><link rel="stylesheet" href="harness.css?v=20261203-8"><link rel="stylesheet" href="capture-stage.css?v=20261203-8"><link rel="stylesheet" href="pricing.css?v=20261203-8"><link rel="stylesheet" href="application-scenes.css?v=20261203-8"><link rel="stylesheet" href="dots-v4.css?v=20261203-8"><link rel="stylesheet" href="polish-v4.css?v=20261203-8">
+<link rel="stylesheet" href="pricing-v6.css?v=20261203-8"><link rel="stylesheet" href="benchmark-v6.css?v=20261203-8"><link rel="stylesheet" href="v6-layout.css?v=20261203-8">
+<link rel="stylesheet" href="v7-layout.css?v=20261203-8">
+</head>
+<body>
+<div id="presenter-shell" class="presenter-shell">
+  <div id="stage" class="stage">
+    <header class="topbar"><span class="wordmark">conteúdo</span><span class="series">CODEX / ANATOMIA DE UM AGENTE</span><span id="chapter-label" class="chapter-label">Anatomia</span></header>
+    <main id="scenes" aria-label="Apresentação"></main>
+    <footer class="bottom-bar">
+      <span class="scene-position"><strong id="scene-number">01</strong><span>/ <span id="scene-total">35</span></span></span>
+      <div id="build-track" class="build-track" aria-label="Etapas da cena"></div>
+      <span id="step-caption" class="step-caption"></span>
+      <nav class="presenter-controls" aria-label="Controles do apresentador">
+        <button data-action="notes" title="Notas (N)" aria-label="Notas do apresentador">N</button>
+        <button data-action="map" title="Mapa (M)" aria-label="Mapa da apresentação">M</button>
+        <button data-action="fullscreen" title="Tela cheia (F)" aria-label="Tela cheia">F</button>
+        <button data-action="prev" class="arrow" aria-label="Etapa anterior"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button data-action="next" class="arrow" aria-label="Próxima etapa"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+      </nav>
+    </footer>
+  </div>
+</div>
+<div id="rotate-note" class="rotate-note">Esta apresentação foi preparada para tela horizontal. Gire a tela ou abra em um computador.</div>
+<dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title"><header><div><span class="overline">APOIO DO APRESENTADOR</span><h2 id="map-title">Roteiro da sessão</h2></div><button data-action="close-map" aria-label="Fechar mapa">Fechar</button></header><div id="map-grid"></div><p class="map-help">Espaço avança uma etapa. Setas voltam e avançam. R reinicia a cena. P pausa animações.</p></dialog>
+<aside id="notes-panel" class="notes-panel" hidden><header><span class="overline">NOTAS DO APRESENTADOR</span><button data-action="notes" aria-label="Fechar notas">Fechar</button></header><div class="notes-time"><span id="notes-time"></span><button id="clock-toggle" data-action="clock">Iniciar</button><strong id="clock">00:00</strong></div><h2 id="notes-title"></h2><p id="notes-copy"></p><div class="notes-cue"><span>NA TELA</span><p id="notes-cue"></p></div><div id="presenter-media-control" class="presenter-media-control" hidden><button type="button" data-action="load-demo-video">Carregar vídeo do DaVinci</button><p>Escolha o arquivo no computador da apresentação. O vídeo fica apenas nesta aba, sem upload. Recarregar a página exige selecionar novamente.</p></div><div id="notes-sources"></div></aside>
+<div class="sr-only" id="announcement" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="content.js?v=20261203-8"></script><script src="harness.js?v=20261203-8"></script><script src="capture-manifest.js?v=20261203-8"></script><script src="capture-stage.js?v=20261203-8"></script><script src="pricing-data.js?v=20261203-8"></script><script src="pricing.js?v=20261203-8"></script><script src="application-scenes.js?v=20261203-8"></script><script src="dots-v4.js?v=20261203-8"></script><script src="pricing-v6.js?v=20261203-8"></script><script src="benchmark-v6.js?v=20261203-8"></script><script src="revision.js?v=20261203-8"></script><script src="app.js?v=20261203-8"></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "checked_date": "2026-12-02",
+  "timezone": "America/Sao_Paulo",
+  "purpose": "Dated arithmetic API-cost comparison for workshop V3; not a performance benchmark.",
+  "scope": "Direct first-party API; text tokens; Standard global pricing; short prompts; no cache in the main comparison.",
+  "exchange_rate": {
+    "currency_pair": "USD/BRL",
+    "brl_per_usd": 5.5686,
+    "rate_type": "BCB PTAX sale",
+    "rate_date": "2026-12-01",
+    "timestamp_returned": "2026-12-01 13:08:23.32688",
+    "source_keys": [
+      "bcb_ptax",
+      "bcb_sgs"
+    ],
+    "ptax_response": {
+      "cotacaoCompra": 5.568,
+      "cotacaoVenda": 5.5686,
+      "dataHoraCotacao": "2026-12-01 13:08:23.32688"
+    },
+    "sgs_response": [
+      {
+        "data": "01/12/2026",
+        "valor": "5.5686"
+      }
+    ],
+    "interpretation": "Official dated reference, not a card/retail exchange quote. No claim that it is an intraday quote from 02/12."
+  },
+  "budget": {
+    "brl": 50,
+    "usd_before_taxes_spread_and_fees": 8.978917501705995,
+    "usd_decimal": "8.97891750170599432532413892181158640"
+  },
+  "definitions": {
+    "input": "Tokens read in the current request, including supplied context and other billable input. Repeated context can be charged again unless eligible caching applies.",
+    "output": "Total billable output tokens, not only visible response text. In OpenAI reasoning models this includes reasoning tokens.",
+    "cache_read": "Previously cached prompt tokens billed at the cache-read rate when a cache hit actually occurs.",
+    "cache_write": "Initial cache storage priced according to the provider and retention; distinct from cache reads.",
+    "fixed_unit": "10,000 uncached input tokens plus 2,000 billable output tokens. A unit is an arithmetic block, not an observed task."
+  },
+  "formulas": {
+    "budget_usd": "B_USD = B_BRL / BRL_per_USD",
+    "no_cache_cost_usd": "C = (T_in * P_in + T_out * P_out) / 1,000,000",
+    "cost_brl": "C_BRL = C_USD * BRL_per_USD",
+    "mixed_unit": "C_unit = (10,000 * P_in + 2,000 * P_out) / 1,000,000",
+    "whole_units": "N = floor(B_USD / C_unit)",
+    "mixed_total_theoretical": "T_total = B_USD * 1,000,000 / ((5/6)*P_in + (1/6)*P_out)",
+    "cache_cost": "C = (T_uncached*P_in + T_cache_read*P_read + sum(T_cache_write_by_retention*P_write) + T_out*P_out) / 1,000,000; token categories are disjoint."
+  },
+  "models": [
+    {
+      "provider": "OpenAI",
+      "name": "GPT-6 Luna",
+      "api_model_id": "gpt-6-luna",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "openai_luna",
+        "openai_api_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 0.1,
+        "output_billed": 0.5,
+        "cache_read": 0.01,
+        "cache_writes": [
+          {
+            "retention": "30m",
+            "rate": 0.125
+          },
+          {
+            "retention": "12h",
+            "rate": 0.25
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 0.2,
+          "output": 1.0,
+          "cache_read": 0.02
+        },
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 89789175.01705994,
+        "output_only_theoretical_tokens": 17957835.00341199,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.002,
+          "unit_cost_brl": 0.0111372,
+          "theoretical_units": 4489.458750852998,
+          "whole_units": 4489,
+          "input_tokens_in_whole_units": 44890000,
+          "output_tokens_in_whole_units": 8978000,
+          "total_tokens_in_whole_units": 53868000,
+          "theoretical_input_tokens": 44894587.50852997,
+          "theoretical_output_tokens": 8978917.501705995,
+          "theoretical_total_tokens": 53873505.010235965,
+          "spent_brl_for_whole_units": 49.9948908
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.00128,
+          "unit_cost_brl": 0.007127808,
+          "whole_units_excluding_initial_cache_write": 7014,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens.",
+      "long_context_higher_tier": {
+        "prompt_tokens_above": 272000,
+        "input_multiplier": 2,
+        "cache_multiplier": 2,
+        "output_multiplier": 1.5
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "name": "GPT-6.1 Terra",
+      "api_model_id": "gpt-6.1-terra",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "openai_terra",
+        "openai_api_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 1.0,
+        "output_billed": 5.0,
+        "cache_read": 0.05,
+        "cache_writes": [
+          {
+            "retention": "30m",
+            "rate": 1.25
+          },
+          {
+            "retention": "12h",
+            "rate": 2.5
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 2.0,
+          "output": 10.0,
+          "cache_read": 0.1
+        },
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 8978917.501705995,
+        "output_only_theoretical_tokens": 1795783.5003411989,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.02,
+          "unit_cost_brl": 0.111372,
+          "theoretical_units": 448.9458750852997,
+          "whole_units": 448,
+          "input_tokens_in_whole_units": 4480000,
+          "output_tokens_in_whole_units": 896000,
+          "total_tokens_in_whole_units": 5376000,
+          "theoretical_input_tokens": 4489458.750852997,
+          "theoretical_output_tokens": 897891.7501705994,
+          "theoretical_total_tokens": 5387350.501023596,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0124,
+          "unit_cost_brl": 0.06905064,
+          "whole_units_excluding_initial_cache_write": 724,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens.",
+      "long_context_higher_tier": {
+        "prompt_tokens_above": 272000,
+        "input_multiplier": 2,
+        "cache_multiplier": 2,
+        "output_multiplier": 1.5
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "api_model_id": "gpt-6.2-sol",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "openai_sol",
+        "openai_api_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 2.0,
+        "output_billed": 10.0,
+        "cache_read": 0.1,
+        "cache_writes": [
+          {
+            "retention": "30m",
+            "rate": 2.5
+          },
+          {
+            "retention": "12h",
+            "rate": 5.0
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 4.0,
+          "output": 20.0,
+          "cache_read": 0.2
+        },
+        "ultrafast": {
+          "current_multiplier_vs_standard": 3,
+          "input": 6.0,
+          "output": 30.0,
+          "cache_read": 0.3,
+          "current_price_valid_through": "2027-02-28 Pacific time",
+          "multiplier_from_2027_03_01": 6
+        }
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 4489458.750852997,
+        "output_only_theoretical_tokens": 897891.7501705994,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.04,
+          "unit_cost_brl": 0.222744,
+          "theoretical_units": 224.47293754264984,
+          "whole_units": 224,
+          "input_tokens_in_whole_units": 2240000,
+          "output_tokens_in_whole_units": 448000,
+          "total_tokens_in_whole_units": 2688000,
+          "theoretical_input_tokens": 2244729.3754264987,
+          "theoretical_output_tokens": 448945.8750852997,
+          "theoretical_total_tokens": 2693675.250511798,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0248,
+          "unit_cost_brl": 0.13810128,
+          "whole_units_excluding_initial_cache_write": 362,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Astra",
+      "api_model_id": "gpt-6.2-astra",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "openai_astra",
+        "openai_api_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 8.0,
+        "output_billed": 40.0,
+        "cache_read": 0.4,
+        "cache_writes": [
+          {
+            "retention": "30m",
+            "rate": 10.0
+          },
+          {
+            "retention": "12h",
+            "rate": 20.0
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 16.0,
+          "output": 80.0,
+          "cache_read": 0.8
+        },
+        "ultrafast": {
+          "current_multiplier_vs_standard": 3,
+          "input": 24.0,
+          "output": 120.0,
+          "cache_read": 1.2,
+          "current_price_valid_through": "2027-02-28 Pacific time",
+          "multiplier_from_2027_03_01": 6
+        }
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 1122364.6877132494,
+        "output_only_theoretical_tokens": 224472.93754264986,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.16,
+          "unit_cost_brl": 0.890976,
+          "theoretical_units": 56.11823438566246,
+          "whole_units": 56,
+          "input_tokens_in_whole_units": 560000,
+          "output_tokens_in_whole_units": 112000,
+          "total_tokens_in_whole_units": 672000,
+          "theoretical_input_tokens": 561182.3438566247,
+          "theoretical_output_tokens": 112236.46877132493,
+          "theoretical_total_tokens": 673418.8126279495,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0992,
+          "unit_cost_brl": 0.55240512,
+          "whole_units_excluding_initial_cache_write": 90,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens."
+    },
+    {
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "api_model_id": "claude-haiku-5-5",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "claude_haiku",
+        "claude_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 0.1,
+        "output_billed": 0.5,
+        "cache_read": 0.01,
+        "cache_writes": [
+          {
+            "retention": "5m",
+            "rate": 0.125
+          },
+          {
+            "retention": "1h",
+            "rate": 0.2
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": null,
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 89789175.01705994,
+        "output_only_theoretical_tokens": 17957835.00341199,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.002,
+          "unit_cost_brl": 0.0111372,
+          "theoretical_units": 4489.458750852998,
+          "whole_units": 4489,
+          "input_tokens_in_whole_units": 44890000,
+          "output_tokens_in_whole_units": 8978000,
+          "total_tokens_in_whole_units": 53868000,
+          "theoretical_input_tokens": 44894587.50852997,
+          "theoretical_output_tokens": 8978917.501705995,
+          "theoretical_total_tokens": 53873505.010235965,
+          "spent_brl_for_whole_units": 49.9948908
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.00128,
+          "unit_cost_brl": 0.007127808,
+          "whole_units_excluding_initial_cache_write": 7014,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "If the prompt exceeds 100,000 input tokens, the higher tier applies to the entire request, including cached tokens. Each request is priced separately.",
+      "long_context_higher_tier": {
+        "prompt_tokens_above": 100000,
+        "input": 0.5,
+        "output": 2.5,
+        "cache_read": 0.05,
+        "cache_write_5m": 0.625,
+        "cache_write_1h": 1
+      }
+    },
+    {
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "api_model_id": "claude-sonnet-5-5",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "claude_sonnet",
+        "claude_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 2.0,
+        "output_billed": 10.0,
+        "cache_read": 0.1,
+        "cache_writes": [
+          {
+            "retention": "5m",
+            "rate": 2.5
+          },
+          {
+            "retention": "1h",
+            "rate": 4.0
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": null,
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 4489458.750852997,
+        "output_only_theoretical_tokens": 897891.7501705994,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.04,
+          "unit_cost_brl": 0.222744,
+          "theoretical_units": 224.47293754264984,
+          "whole_units": 224,
+          "input_tokens_in_whole_units": 2240000,
+          "output_tokens_in_whole_units": 448000,
+          "total_tokens_in_whole_units": 2688000,
+          "theoretical_input_tokens": 2244729.3754264987,
+          "theoretical_output_tokens": 448945.8750852997,
+          "theoretical_total_tokens": 2693675.250511798,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0248,
+          "unit_cost_brl": 0.13810128,
+          "whole_units_excluding_initial_cache_write": 362,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens."
+    },
+    {
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.5",
+      "api_model_id": "claude-opus-5-5",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "claude_opus",
+        "claude_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 4.0,
+        "output_billed": 20.0,
+        "cache_read": 0.2,
+        "cache_writes": [
+          {
+            "retention": "5m",
+            "rate": 5.0
+          },
+          {
+            "retention": "1h",
+            "rate": 8.0
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 8.0,
+          "output": 40.0,
+          "cache_read": 0.4
+        },
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 2244729.3754264987,
+        "output_only_theoretical_tokens": 448945.8750852997,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.08,
+          "unit_cost_brl": 0.445488,
+          "theoretical_units": 112.23646877132492,
+          "whole_units": 112,
+          "input_tokens_in_whole_units": 1120000,
+          "output_tokens_in_whole_units": 224000,
+          "total_tokens_in_whole_units": 1344000,
+          "theoretical_input_tokens": 1122364.6877132494,
+          "theoretical_output_tokens": 224472.93754264986,
+          "theoretical_total_tokens": 1346837.625255899,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0496,
+          "unit_cost_brl": 0.27620256,
+          "whole_units_excluding_initial_cache_write": 181,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens."
+    },
+    {
+      "provider": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "api_model_id": "claude-fable-5-2",
+      "current_model_confirmed": true,
+      "source_keys": [
+        "claude_fable",
+        "claude_prices"
+      ],
+      "standard_usd_per_million_tokens": {
+        "input_uncached": 8.0,
+        "output_billed": 40.0,
+        "cache_read": 0.2,
+        "cache_writes": [
+          {
+            "retention": "5m",
+            "rate": 10.0
+          },
+          {
+            "retention": "1h",
+            "rate": 16.0
+          }
+        ]
+      },
+      "api_speed_prices": {
+        "fast": {
+          "multiplier_vs_standard": 2,
+          "input": 16.0,
+          "output": 80.0,
+          "cache_read": 0.4
+        },
+        "ultrafast": null
+      },
+      "batch_input_output_multiplier": 0.5,
+      "budget_50_brl": {
+        "input_only_theoretical_tokens": 1122364.6877132494,
+        "output_only_theoretical_tokens": 224472.93754264986,
+        "mixed_10k_in_2k_out": {
+          "unit_cost_usd": 0.16,
+          "unit_cost_brl": 0.890976,
+          "theoretical_units": 56.11823438566246,
+          "whole_units": 56,
+          "input_tokens_in_whole_units": 560000,
+          "output_tokens_in_whole_units": 112000,
+          "total_tokens_in_whole_units": 672000,
+          "theoretical_input_tokens": 561182.3438566247,
+          "theoretical_output_tokens": 112236.46877132493,
+          "theoretical_total_tokens": 673418.8126279495,
+          "spent_brl_for_whole_units": 49.894656
+        },
+        "warm_cache_8k_cached_2k_uncached_2k_out": {
+          "unit_cost_usd": 0.0976,
+          "unit_cost_brl": 0.54349536,
+          "whole_units_excluding_initial_cache_write": 91,
+          "cache_creation_cost_included": false
+        }
+      },
+      "long_context_caveat": "Short-context rates shown. All comparison blocks have only 10,000 input tokens."
+    }
+  ],
+  "app_comparison": {
+    "api_scenario_applies_to": "API usage billed at the stated model rates. It does not convert subscription allowance into tokens.",
+    "codex_credit_unit": "credits per 1M tokens, Standard",
+    "codex_credit_rates": [
+      {
+        "model": "GPT-6 Luna",
+        "input": 2.5,
+        "cached_input": 0.25,
+        "output": 12.5
+      },
+      {
+        "model": "GPT-6.1 Terra",
+        "input": 25,
+        "cached_input": 1.25,
+        "output": 125
+      },
+      {
+        "model": "GPT-6.2 Sol",
+        "input": 50,
+        "cached_input": 2.5,
+        "output": 250
+      },
+      {
+        "model": "GPT-6.2 Astra",
+        "input": 200,
+        "cached_input": 10,
+        "output": 1000
+      }
+    ],
+    "credit_to_usd_conversion_used": false,
+    "subscription_to_token_conversion_used": false,
+    "codex_separate_cache_write_fee": false,
+    "codex_credit_source": "openai_app_credits",
+    "claude_plan_source": "claude_site_prices",
+    "notes": [
+      "App included usage depends on plan, model, context and task.",
+      "Credit purchase prices and discounts depend on plan or agreement.",
+      "The API-price comparison does not imply Claude models are available inside the Codex model selector."
+    ]
+  },
+  "speed_notes": {
+    "openai": "Fast is 2x Standard API rates for the four models. GPT-6.2 Sol/Astra Ultrafast is 3x Standard through 2027-02-28, then 6x from 2027-03-01 Pacific time. App included-usage multipliers are a separate schedule.",
+    "anthropic": "Fast is listed for Opus5.5 and Fable5.2 at 2x Standard. The provider advertises up to 2.5x output-token throughput; this is not an observed end-to-end task speedup. No Fast price for Haiku5.5/Sonnet5.5 was verified.",
+    "batch": "Both providers publish 50% input/output discounts for eligible asynchronous batch requests. This is not the live interactive default."
+  },
+  "interpretation_limits": [
+    "No quality, correctness or completed-task benchmark was performed.",
+    "Equal token rates do not establish equivalent intelligence, latency or reliability.",
+    "Tokenization can differ between providers; the same text need not yield the same token count.",
+    "R$50 comparison excludes IOF, card spread, taxes, fees, tool calls, runtime, search, image generation and storage charges.",
+    "Input-only and output-only numbers are mathematical separate bounds, not simultaneously available quantities or single-request limits.",
+    "The main mixed calculation contains no cache hits, cache writes, long-context surcharge, Fast, Ultrafast, Batch or negotiated discounts.",
+    "A warm-cache appendix assumes the cache already exists and omits its initial write; it must not be presented as the full cost of a one-off task.",
+    "No account eligibility or rate limits were checked.",
+    "Rates and available models can change after 2026-12-02."
+  ],
+  "sources": {
+    "openai_api_prices": {
+      "title": "OpenAI API pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "web_ref": "turn458358746view0"
+    },
+    "openai_api_catalog": {
+      "title": "OpenAI API model catalog",
+      "url": "https://developers.openai.com/api/docs/models",
+      "web_ref": "turn458358746search1"
+    },
+    "openai_luna": {
+      "title": "GPT-6 Luna model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "web_ref": "turn536157622view2"
+    },
+    "openai_terra": {
+      "title": "GPT-6.1 Terra model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "web_ref": "turn536157622view3"
+    },
+    "openai_sol": {
+      "title": "GPT-6.2 Sol model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "web_ref": "turn748016980view0"
+    },
+    "openai_astra": {
+      "title": "GPT-6.2 Astra model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "web_ref": "turn748016980view1"
+    },
+    "openai_app_credits": {
+      "title": "ChatGPT and Codex pricing, credits and included usage",
+      "url": "https://learn.chatgpt.com/docs/pricing",
+      "web_ref": "turn536157622view1"
+    },
+    "openai_reasoning": {
+      "title": "Reasoning models and output-token billing",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "web_ref": "turn116524514view1"
+    },
+    "claude_prices": {
+      "title": "Claude Platform pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "web_ref": "turn458358746view1"
+    },
+    "claude_site_prices": {
+      "title": "Claude plans and API pricing",
+      "url": "https://claude.com/pricing",
+      "web_ref": "turn158182126view1"
+    },
+    "claude_catalog": {
+      "title": "Claude current models",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "web_ref": "turn458358746view2"
+    },
+    "claude_haiku": {
+      "title": "Claude Haiku 5.5 model",
+      "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "web_ref": "turn748016980view5"
+    },
+    "claude_sonnet": {
+      "title": "Claude Sonnet 5.5 model",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "web_ref": "turn748016980view4"
+    },
+    "claude_opus": {
+      "title": "Claude Opus 5.5 model",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "web_ref": "turn748016980view3"
+    },
+    "claude_fable": {
+      "title": "Claude Fable 5.2 model",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "web_ref": "turn748016980view2"
+    },
+    "bcb_ptax": {
+      "title": "BCB PTAX CotacaoDolarDia, 01/12/2026",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='12-01-2026'&$top=100&$format=json",
+      "retrieval": "Python urllib HTTPS GET; HTTP 200; web search fetch could not open the API",
+      "web_ref": null
+    },
+    "bcb_sgs": {
+      "title": "BCB SGS 1, dollar sale daily, 01/12/2026",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/12/2026&dataFinal=01/12/2026",
+      "retrieval": "Python urllib HTTPS GET; HTTP 200; independent confirmation of PTAX value",
+      "web_ref": null
+    }
+  },
+  "recommended_slide_label": "R$50 em tokens de API: 10 mil de entrada + 2 mil de saída por bloco. Standard, sem cache. PTAX venda BCB de 01/12/2026: R$5,5686/US$. Cálculo, não benchmark."
+}
