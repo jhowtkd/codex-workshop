@@ -1,0 +1,10 @@
+Use case: landing page illustration.
+Asset role: [hero image, isolated supporting object, product illustration or other defined role].
+Subject: [describe the actual subject and its relationship to the offer].
+Reference role: [state exactly what each provided image controls: identity, material, palette, light or composition].
+Visual direction: [approved brand palette, materials and mood].
+Composition: [image ratio, subject placement, reserved space for HTML text, camera and lighting].
+Background: [true transparent alpha for an isolated overlay, or the defined opaque background for a full composition].
+Invariants: preserve [explicit identity and details that must not change].
+Constraints: no invented interface, testimonial, client logo, numbers or proof of results. Keep explanatory text in HTML. For transparent output, keep the whole subject inside the frame with clear margins, including internal gaps; no drawn checkerboard or background rectangle.
+Deliver a finished illustration suited to the approved page, not a screenshot or mockup of a device unless specifically requested.

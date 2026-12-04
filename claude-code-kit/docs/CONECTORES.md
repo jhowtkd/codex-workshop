@@ -12,7 +12,7 @@ O Claude Code precisa conseguir editar o projeto, executar seus comandos, inspec
 | --- | --- | --- | --- |
 | Projeto e arquivos | Ferramentas nativas + Git | Workspace remoto autorizado | Ler um arquivo e executar o comando local de build |
 | Pesquisa | Web disponível + fontes primárias | Busca externa já conectada | Abrir uma fonte atual e registrar URL/data |
-| Imagens | Script deste kit + API OpenAI | MCP/API de um fornecedor existente | Simular parâmetros e, com autorização, gerar uma peça pequena |
+| Imagens | Script deste kit + API Magnific/Sunburst | MCP oficial Magnific | Simular parâmetros e, com autorização, gerar uma peça pequena |
 | Navegador | Playwright MCP | Claude in Chrome ou navegador disponível | Abrir o projeto e avançar/voltar uma etapa |
 | Documentação | Documentação oficial | Context7 | Consulta de uma biblioteca realmente usada |
 | GitHub | Git + GitHub CLI quando necessário | MCP GitHub | Confirmar repositório e permissões de leitura |
@@ -55,7 +55,7 @@ Use captura para avaliar o visual e a árvore de acessibilidade/DOM para avaliar
 
 ## 3. Imagens por API local
 
-O caminho implementado não exige servidor MCP próprio: o Claude Code executa `scripts/generate_image.py` pelo terminal, e esse script usa o SDK oficial do provedor. Isso reduz instalação e torna os parâmetros auditáveis.
+O caminho configurado não exige servidor MCP próprio: o Claude Code executa `scripts/generate_magnific.py` pelo terminal. O adaptador usa a API REST Magnific e a variante Sunburst da família GPT Image 2.5 documentada, com PNG transparente para assets recortados. Usa a biblioteca padrão do Python e Pillow; não exige SDK OpenAI.
 
 ```bash
 python3 -m venv .venv
@@ -64,22 +64,31 @@ python3 -m venv .venv
 
 Os exemplos usam macOS/Linux. No Windows, use `python -m venv .venv` e `.venv\Scripts\python.exe -m pip install -r requirements.txt`; substitua também `.venv/bin/python` nos comandos seguintes. Configure as variáveis pelo mecanismo do seu terminal. Depois de validar o ambiente real, registre as versões utilizadas, por exemplo com `.venv/bin/python -m pip freeze > requirements.lock.txt`.
 
-Configure `OPENAI_API_KEY` no ambiente do processo que iniciará o Claude Code. A variável `OPENAI_IMAGE_MODEL` seleciona o modelo; o padrão do script é `gpt-image-2.6-sunburst`. O arquivo `.env.example` apenas lista variáveis: ele não é carregado automaticamente pelo script.
+Configure `MAGNIFIC_API_KEY` no ambiente do processo que iniciará o Claude Code. O adaptador fixa `variant: sunburst`, `output_format: png` e uma imagem por pedido. Transparência é o padrão; use `--opaque` quando a composição exigir um fundo completo. O arquivo `.env.example` apenas lista variáveis: ele não é carregado automaticamente pelo script.
 
 No zsh do Mac, uma forma de inserir a chave sem incluí-la no histórico do comando é:
 
 ```zsh
-read -s 'OPENAI_API_KEY?Chave da API OpenAI: '
-export OPENAI_API_KEY
-export OPENAI_IMAGE_MODEL=gpt-image-2.6-sunburst
+read -s 'MAGNIFIC_API_KEY?Chave da API Magnific: '
+export MAGNIFIC_API_KEY
 claude
 ```
 
 Não cole a chave na conversa, no `CLAUDE.md` ou no frontend. Se sua organização fornece um gerenciador de segredos ou outra autenticação, siga o mecanismo dela. Os comandos acima são um exemplo local; não representam uma configuração executada neste trabalho.
 
-Leia [IMAGENS.md](IMAGENS.md) para geração, edição e validação. A cobrança da API tem gestão própria; a assinatura do Claude não autentica a API OpenAI. [Faturamento da OpenAI](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+Leia [IMAGENS.md](IMAGENS.md) para geração, edição, retomada e validação. As chamadas usam os créditos da conta Magnific, conforme seu contrato; não usam a assinatura do Claude. [Autenticação Magnific](https://docs.magnific.com/authentication) · [API e créditos](https://www.magnific.com/ai/docs/magnific-api).
+
+O provedor confirmado é Magnific, em magnific.com. A API direta OpenAI continua como alternativa explicitamente escolhida, com SDK e chave próprios.
 
 ## 4. Se preferir um MCP de imagens
+
+O Magnific publica um MCP oficial com OAuth em `https://mcp.magnific.com`. Para Claude Code:
+
+```bash
+claude mcp add --scope project --transport http magnific https://mcp.magnific.com
+```
+
+Concluir a autenticação do cliente e inspecionar as ferramentas/modelos expostos. Essa rota não usa a chave do adaptador REST. Selecionar Sunburst e verificar que os argumentos reais da ferramenta pedem PNG transparente. [Documentação oficial do MCP](https://docs.magnific.com/modelcontextprotocol).
 
 Use um servidor oferecido pelo fornecedor ou um adaptador mantido pela equipe. Antes de escolher, confira o contrato efetivo:
 

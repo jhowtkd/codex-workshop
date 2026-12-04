@@ -1,4 +1,20 @@
-# Interactive workshop (Apresentação interativa)
+# Web creation (Páginas e apresentações)
+
+## Select the workflow (Selecionar o fluxo)
+
+Identificar o resultado pedido antes de aplicar um procedimento.
+
+- **Landing page:** ao receber `/landing-page-job` ou um pedido de página comercial, seguir `.claude/skills/landing-page-job/SKILL.md` como fluxo completo. Usar uma página web com rolagem normal, CTA e critérios próprios. Não exigir os seis comandos de workshop, storyboard de cenas, notas do apresentador ou estética espacial.
+- **Apresentação ao vivo:** aplicar o modo workshop abaixo, com cenas e estados. As seis skills existentes continuam disponíveis para esse trabalho.
+- **Revisão de projeto existente:** preservar stack, identidade e mudanças aprovadas. Perguntar somente quando o resultado realmente estiver ambíguo.
+
+Para landing pages, as fontes de verdade são os registros em `docs/landing-page-job/` do projeto de destino: briefing, critérios, mapa de seções, assets e progresso. Marcas, depoimentos e resultados só entram quando fornecidos/autorizados e sustentados; não inventar prova social.
+
+Regras compartilhadas: português claro, segredos no ambiente, imagens com origem registrada, conteúdo exato em HTML/SVG, alpha real quando necessário, acessibilidade, testes relatados com honestidade e respeito às autorizações existentes.
+
+## Workshop-only mode (Modo exclusivo de apresentação)
+
+**Todas as seções seguintes se aplicam ao modo workshop.** Para landing pages, usar o fluxo e os recursos autocontidos de `landing-page-job`.
 
 ## Project intent (Objetivo do projeto)
 
@@ -40,7 +56,7 @@ Se houver conflito entre dados antigos e a versão implementada, registrar o con
 
 Descobrir as ferramentas realmente disponíveis antes de planejar chamadas. Não presumir disponibilidade de `image_gen`, `cua_repl`, Sites ou conectores do ChatGPT dentro do Claude Code.
 
-Este kit oferece API de imagens por script, sem exigir MCP de imagem. Ler `docs/IMAGENS.md`. A chave é `OPENAI_API_KEY` no ambiente; não escrever seu valor em prompts, arquivos versionados, logs ou frontend. `.env.example` é um inventário, não um carregador de variáveis.
+Este kit oferece API Magnific/Sunburst por `scripts/generate_magnific.py`, sem exigir MCP de imagem. Ler `docs/IMAGENS.md`. A chave é `MAGNIFIC_API_KEY` no ambiente; não escrever seu valor em prompts, arquivos versionados, logs ou frontend. O adaptador usa a variante Sunburst da família GPT Image 2.5 documentada no Magnific, saída PNG e transparência por padrão. A API direta OpenAI é uma alternativa explícita, não um fallback automático. `.env.example` é um inventário, não um carregador de variáveis.
 
 Reutilizar autenticação e autorização existentes. Preparar trabalho reversível sem pedir confirmação redundante. Geração externa precisa de escopo/orçamento definidos; publicar exige destino e audiência definidos. Um timeout incerto não autoriza repetir uma cobrança automaticamente.
 
@@ -60,7 +76,7 @@ O subagente `workshop-reviewer` pode revisar arquivos e capturas recebidas em mo
 
 Antes de um projeto ser implementado, não há build da apresentação neste kit. Consultar o comando real em seu README/package.json. O deck de origem usa `python3 build.py`; outro projeto só deve usar esse comando se o arquivo existir.
 
-Simular geração sem rede: `python3 scripts/generate_image.py --prompt-file prompts/orbital-transparent.txt --output assets/generated/orbital-v1.png --transparent --dry-run`.
+Simular geração sem rede: `python3 scripts/generate_magnific.py --prompt-file prompts/orbital-transparent.txt --output assets/generated/orbital-v1.png --transparent --dry-run`.
 
 Verificar alpha: `.venv/bin/python scripts/check_alpha.py assets/generated/orbital-v1.png`.
 

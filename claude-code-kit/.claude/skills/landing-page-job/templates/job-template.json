@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "job_id": null,
+  "kind": "landing-page",
+  "stage": "discovery",
+  "status": "in_progress",
+  "updated_at": null,
+  "confirmed": {},
+  "assumptions": [],
+  "references": [],
+  "pending": [],
+  "authorization": {
+    "image_generation": "not_defined",
+    "publication_destination": null,
+    "publication_audience": null
+  },
+  "artifacts": {},
+  "verified": [],
+  "next_action": null
+}

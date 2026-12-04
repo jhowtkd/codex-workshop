@@ -29,7 +29,9 @@ Trabalhe sobre `$ARGUMENTS` e preserve o asset aprovado como referência.
 ## Generation (geração)
 
 - Não presuma que `image_gen`, Sites ou ferramentas desta conversa existam no Claude Code.
-- Use `scripts/generate_image.py --help` e leia o script antes de executar, se estiver disponível.
+- O caminho configurado é Magnific, em magnific.com, com GPT Image 2.5, `variant: sunburst`, PNG e transparência para peças recortadas. Se o provedor estiver ambíguo, confirmar o domínio antes de usar credenciais.
+- Use `scripts/generate_magnific.py --help` e leia o script antes de executar. A variável é `MAGNIFIC_API_KEY`. Preserve o ID da tarefa e use `--resume` para continuar sem outro POST.
+- `scripts/generate_image.py` é uma alternativa direta OpenAI, apenas quando a equipe a escolher. Não trocar provedor ou modelo silenciosamente.
 - Não invente flags, nomes de modelos, endpoints ou suporte a parâmetros de outro provedor.
 - Especifique finalidade, proporção, objeto, material, iluminação, composição e restrições.
 - Para objetos recortados, peça fundo transparente e margem que preserve todas as bordas.

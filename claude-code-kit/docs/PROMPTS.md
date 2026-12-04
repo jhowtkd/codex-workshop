@@ -77,8 +77,10 @@ no alto à esquerda, objeto inteiro e margem transparente de 10–14%.
 Sem piso, sombra de piso, cenário, retângulo preto, quadriculado, texto, números,
 logo ou partículas extras. Preserve os espaços transparentes entre as órbitas.
 
-Confirme o suporte do provedor e configure transparência real. Salve PNG
-versionado, registre os parâmetros e execute a checagem de alpha. Depois confira
+Use a API Magnific com a variante Sunburst da família GPT Image 2.5 documentada,
+formato PNG e background transparent. Use o adaptador generate_magnific.py,
+preserve o ID da tarefa e retome com --resume se a execução for interrompida.
+Salve PNG versionado, registre os parâmetros e execute a checagem de alpha. Depois confira
 as bordas em fundos claro e escuro e integre a peça à cena prevista.
 
 A geração autorizada nesta etapa é [quantidade/limite já definido no briefing].

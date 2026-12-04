@@ -1,12 +1,31 @@
-# Da ideia à apresentação interativa no Claude Code
+# Criação guiada no Claude Code
 
 **Guia e pacote reutilizável para Jhonatan · verificado em 4 de dezembro de 2026.**
 
-Este kit transforma o processo da apresentação **Codex: anatomia de um agente** em uma sequência executável no Claude Code. Inclui instruções de projeto, seis skills, prompts, modelos de documentos e uma integração de imagens com transparência. O objetivo é reproduzir a qualidade e o método, com liberdade para mudar o tema.
+## Landing page com uma única entrada
+
+```text
+/landing-page-job
+```
+
+A skill conduz a conversa sobre oferta, público, referências e ação principal; define os critérios; constrói; revisa e entrega a landing page. Faz até três perguntas por rodada, aproveita o contexto e segue para implementação sem exigir uma sequência de comandos ou confirmações repetidas.
+
+Também pode receber um briefing direto:
+
+```text
+/landing-page-job Página de inscrição para uma oficina presencial,
+voltada a iniciantes, com inscrição pelo WhatsApp e as referências anexadas.
+```
+
+**[Como instalar e usar a skill direta](docs/LANDING-PAGE-JOB.md).** A pasta `.claude/skills/landing-page-job/` é autocontida: pode ser copiada sozinha para outro projeto do Claude Code, incluindo a integração **Magnific + GPT Image 2.5 Sunburst + PNG transparente** e o verificador de alpha. A instalação e a autenticação das ferramentas continuam pertencendo ao ambiente de destino.
+
+## Rota original: apresentação interativa
+
+O restante deste guia documenta o processo da apresentação **Codex: anatomia de um agente**. Essa rota inclui seis skills específicas de workshop, prompts, modelos de documentos e uma integração de imagens com transparência. A nova entrada de landing page tem seu próprio fluxo, sem impor a identidade espacial nem a navegação de slides.
 
 **O resultado depende de cinco coisas trabalhando juntas:** narrativa, sistema visual, imagens consistentes, interação que ajuda a explicar e revisão no navegador. Um prompt longo sozinho não substitui essas decisões.
 
-## Comece por aqui
+## Comece por aqui para criar uma apresentação
 
 1. Leia este guia e `docs/CONECTORES.md`.
 2. Use o conteúdo desta pasta como base de um projeto. Preserve `.claude/`, mesmo que o gerenciador de arquivos esconda essa pasta.
@@ -35,7 +54,8 @@ O repositório exige uma conta Git autenticada com acesso. Para criar outra apre
 | Prompts completos das imagens e referências de estilo | Preservados em `references/prompts-originais/` |
 | Capturas reais, manifesto, fontes e dados de comparação | Faziam parte do processo; as imagens privadas não acompanham este kit |
 | Open Graph espacial com título e descrição no HTML | Implementado na apresentação |
-| `CLAUDE.md`, seis skills para Claude Code e scripts de API | Criados agora para tornar o processo portátil |
+| `CLAUDE.md`, seis skills de workshop e scripts de API | Criados para tornar o processo portátil |
+| `/landing-page-job` | Nova entrada linear para criar uma landing page, com recursos próprios |
 | Provedor/modelo de API proposto para as próximas imagens | Adaptação nova; não identifica retroativamente o modelo interno que fez as imagens originais |
 
 O projeto original usa ferramentas próprias do ambiente ChatGPT/Codex, incluindo geração de imagens, navegador e Sites. Não existe cópia automática dessas conexões para o Claude Code. Também não havia um pacote `.claude/skills/` no projeto original. A reconstrução com evidências está em [PROCESSO.md](docs/PROCESSO.md).
@@ -46,7 +66,7 @@ O projeto original usa ferramentas próprias do ambiente ChatGPT/Codex, incluind
 | --- | --- | --- |
 | Ler e editar arquivos, executar código, build e Git | Ferramentas locais do Claude Code | Não |
 | Pesquisar recursos, preços e documentação | Busca/leitura web disponíveis e fontes oficiais | Só se o ambiente precisar de outra fonte |
-| Gerar e editar ilustrações | API de imagem, chamada por `scripts/generate_image.py` | Não; um MCP pode substituir o adaptador |
+| Gerar e editar ilustrações | API Magnific/Sunburst por `scripts/generate_magnific.py` | Não; o MCP oficial é uma alternativa |
 | Ver slides, clicar, avançar e capturar estados | Playwright MCP | Uma opção; integração de navegador já disponível também serve |
 | Consultar documentação de bibliotecas | Context7 | Opcional |
 | Trabalhar com PRs e issues | GitHub CLI ou MCP GitHub | Opcional para um clone local |
@@ -132,7 +152,7 @@ Não use o prompt histórico do pet genérico da V6 como identidade do Dudu: ele
 2. **Configurar:** selecionar uma operação/modelo que aceite transparência e enviar `background="transparent"` com formato PNG.
 3. **Conferir:** verificar alpha real e olhar as bordas em fundos claro e escuro.
 
-O pacote inclui o adaptador de geração/edição e a validação. A integração proposta usa a API OpenAI com modelo configurável. A documentação consultada confirma `gpt-image-2.6-sunburst` e `gpt-image-2.6-flare`; acesso, preços e limites devem ser conferidos na conta usada. Não confundir assinatura do Claude com credencial e cobrança da API externa. [Detalhes e fontes](docs/IMAGENS.md).
+O pacote inclui o adaptador Magnific de geração/edição e a validação. Ele seleciona explicitamente **GPT Image 2.5 Sunburst**, PNG e fundo transparente, acompanha a tarefa pelo ID e permite retomá-la. Essa é a versão do contrato Magnific conferido; a API direta OpenAI permanece uma alternativa separada. Não confundir assinatura do Claude com credencial e créditos do Magnific. [Detalhes e fontes](docs/IMAGENS.md).
 
 Preparação local:
 
@@ -144,10 +164,10 @@ python3 -m venv .venv
 Simulação sem chave, geração ou cobrança:
 
 ```bash
-python3 scripts/generate_image.py --prompt-file prompts/orbital-transparent.txt --output assets/generated/orbital-v1.png --transparent --dry-run
+python3 scripts/generate_magnific.py --prompt-file prompts/orbital-transparent.txt --output assets/generated/orbital-v1.png --transparent --dry-run
 ```
 
-Após configurar `OPENAI_API_KEY` e autorizar a geração, execute o comando real descrito em `docs/IMAGENS.md`. Use uma referência aprovada para as demais peças. O script salva os parâmetros e a origem junto ao arquivo; a imagem só está pronta quando também estiver integrada ao slide.
+Após configurar `MAGNIFIC_API_KEY`, execute o comando real descrito em `docs/IMAGENS.md` quando a geração já estiver autorizada. Use uma referência aprovada para as demais peças. O script salva os parâmetros, o ID da tarefa e a origem junto ao arquivo; a imagem só está pronta quando também estiver integrada ao slide.
 
 ## 6. Construa a apresentação como uma sequência de estados
 
@@ -201,7 +221,7 @@ O Open Graph usa título, descrição, URL canônica e imagem pública em URL ab
 
 Não publique apenas porque existe uma skill de entrega. Siga o destino e a autorização do projeto. Se a publicação já foi solicitada, conclua-a e verifique o resultado sem exigir nova aprovação redundante. Se o pedido for somente uma entrega local, deixe o build pronto. Sites é o destino do projeto original, não uma dependência deste kit.
 
-## As seis skills
+## As seis skills de workshop
 
 | Comando | Entrega esperada |
 | --- | --- |
@@ -255,6 +275,7 @@ Comece pelo inventário e pelo storyboard, sem gerar imagens pagas nesta primeir
 | `.mcp.json.example` | Exemplo de navegador Playwright |
 | `.mcp.context7.example.json` | Documentação opcional |
 | `docs/PROCESSO.md` | Reconstrução do que foi feito e evidências do projeto |
+| `docs/LANDING-PAGE-JOB.md` | Instalação e uso da entrada única para landing pages |
 | `docs/CONECTORES.md` | Preparação e limites de portabilidade |
 | `docs/IMAGENS.md` | Geração, edição, alpha e uso de referências |
 | `docs/PROMPTS.md` | Prompts por fase, incluindo revisão e compartilhamento |

@@ -32,7 +32,21 @@ Consulta documental em **4 de dezembro de 2026**. As páginas abaixo são fontes
 
 Não foi verificado um endpoint MCP público específico de “Magen”. O nome foi interpretado no projeto como solicitação de geração de imagem. Também não foi incluída uma configuração presumida de Higgsfield: a equipe deve usar a documentação e a conexão efetivamente contratadas caso escolha esse caminho.
 
-## Imagens e transparência
+## Magnific/Sunburst: caminho padrão
+
+Magnific, em magnific.com, foi confirmado pelo usuário como o provedor pretendido. A documentação de API consultada usa GPT Image 2.5 e seleciona Sunburst por `variant`. A identificação 2.6 da API direta OpenAI não foi transportada para uma rota Magnific presumida.
+
+| Fonte | Sustenta |
+| --- | --- |
+| https://docs.magnific.com/authentication | Cabeçalho x-magnific-api-key e autenticação |
+| https://docs.magnific.com/api-reference/text-to-image/gpt-image-2-5/overview | Sunburst explícito, transparência, proporção e tarefas assíncronas |
+| https://docs.magnific.com/api-reference/text-to-image/gpt-image-2-5/generate | Corpo e rota de geração; PNG; variantes; limites |
+| https://docs.magnific.com/api-reference/text-to-image/gpt-image-2-5/task-by-id | Consulta do ID e URLs de saída |
+| https://docs.magnific.com/api-reference/text-to-image/gpt-image-2-5-edit/edit | Referências, formatos, limites e rota de edição |
+| https://docs.magnific.com/modelcontextprotocol | MCP oficial com OAuth e configuração Claude Code |
+| https://www.magnific.com/ai/docs/magnific-api | Créditos e configuração da conta API |
+
+## Imagens e transparência: API direta OpenAI e validação
 
 | Fonte | Sustenta |
 | --- | --- |

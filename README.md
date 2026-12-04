@@ -245,6 +245,12 @@ As URLs dos metadados são absolutas e apontam para a publicação original. Ao 
 
 ## Reproduzir o processo no Claude Code
 
-O [kit para Claude Code](claude-code-kit/README.md) documenta o processo desta apresentação e inclui seis skills, instruções de projeto, prompts originais e reutilizáveis, modelos de briefing/storyboard, exemplos MCP e scripts de geração/edição de imagens com validação de alpha. O pacote foi preparado em 4/12/2026 e distingue o trabalho histórico da adaptação nova para Claude Code.
+O [kit para Claude Code](claude-code-kit/README.md) documenta o processo desta apresentação e inclui seis skills de workshop, instruções de projeto, prompts originais e reutilizáveis, modelos de briefing/storyboard, exemplos MCP e scripts de geração/edição de imagens com validação de alpha. O pacote foi preparado em 4/12/2026 e distingue o trabalho histórico da adaptação nova para Claude Code.
 
 Comece por `claude-code-kit/README.md`. Configuração e testes no ambiente do usuário estão descritos em `claude-code-kit/docs/VALIDACAO.md`. As configurações são exemplos; nenhum conector é instalado automaticamente.
+
+## Landing page com um comando
+
+O kit inclui a entrada `/landing-page-job`: uma conversa linear que entende oferta, público, ação e referências, define critérios e segue para construção, revisão e entrega da página. Ela aproveita respostas existentes, faz até três perguntas por rodada e usa a identidade do novo projeto.
+
+Consulte o [guia da landing page](claude-code-kit/docs/LANDING-PAGE-JOB.md). A pasta `claude-code-kit/.claude/skills/landing-page-job/` pode ser copiada inteira para outro projeto do Claude Code; inclui referências, modelos e integração Magnific/Sunburst para PNG transparente, com retomada por ID e checagem de alpha. As seis skills da apresentação continuam disponíveis em sua rota própria.
