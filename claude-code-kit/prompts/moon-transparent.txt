@@ -1,0 +1,5 @@
+Use case: stylized-concept.
+Asset type: a transparent Moon object for a coordinated family of workshop illustrations.
+Input image: use it only as reference for materials, lighting and finish. Create a new lunar subject; do not copy its orbital bands.
+Create a single recognizable round Moon in pale grey and ivory mineral material. Restrained crater relief and darker lunar plains, softly lit from upper left, subtle pale-lime reflection on the lower rim and cool shaded lower right. The complete sphere occupies about 72% of a square canvas. Use the same refined three-dimensional material vocabulary as the reference.
+True transparent background with clean alpha. Whole object visible with generous margin. No rings, satellites, stars, face, floor, background, checkerboard, labels, letters, numbers, UI or watermark. Keep the object legible at small scale.

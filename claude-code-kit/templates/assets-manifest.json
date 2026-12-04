@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "note": "Plano inicial. planned não significa arquivo existente ou geração executada.",
+  "assets": [
+    {
+      "id": "orbital-token",
+      "file": "assets/generated/orbital-v1.png",
+      "role": "Ilustração para sobreposição",
+      "scenes": ["opening", "anatomy"],
+      "status": "planned",
+      "transparent_required": true,
+      "transparency_verified": false,
+      "visual_reviewed": false,
+      "provider": null,
+      "model": null,
+      "prompt_file": "prompts/orbital-transparent.txt",
+      "reference_files": [],
+      "provenance_file": null,
+      "width": null,
+      "height": null,
+      "sha256": null,
+      "alt": "Objeto orbital com esfera e anéis metálicos.",
+      "cost": null
+    }
+  ]
+}

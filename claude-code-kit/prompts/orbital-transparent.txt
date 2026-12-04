@@ -1,0 +1,5 @@
+Use case: stylized-concept.
+Asset type: a single transparent decorative object for an interactive workshop presentation.
+Create one refined orbital sculpture: a dark polished stone sphere surrounded by three elegant brushed-silver orbital bands at different tilts. Use a subtle lime #d7ff63 reflection and soft ivory light from upper left, with restrained ice-blue reflections. Three-quarter view, physically believable material and depth, clear silhouette at small sizes.
+Keep the entire object in the frame with 10–14% clear margin. True transparent alpha background, including gaps between the rings. No floor, scene, backdrop, cast floor shadow, black rectangle, gray checkerboard, letters, text, labels, numbers, logos, UI, stars or extra props. No purple nebula or saturated rainbow colors.
+This object will be positioned and animated in HTML; all explanatory text will be added separately.

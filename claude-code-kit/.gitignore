@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
+node_modules/
+dist/
+tmp/
+artifacts/private/

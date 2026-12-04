@@ -1,0 +1,3 @@
+Remove only the background of the provided image and deliver true transparent alpha.
+Preserve the subject's identity, shape, proportions, colors, surface texture, eyes, accessories and framing. Do not redesign, beautify, replace or add details. Keep fine contours and all visible parts of the original subject.
+Do not replace the background with white, black, a colored rectangle or a drawn checkerboard. No new shadows, text, logos, borders or extra objects.

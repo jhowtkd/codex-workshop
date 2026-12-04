@@ -1,0 +1,4 @@
+id,order,chapter,title,question,step,visible_change,visual,notes,minutes,sources,acceptance,status
+opening,1,Introdução,A pergunta,O que muda entre conversar e delegar?,0,Pergunta e peça orbital entram,hero,Aguardar resposta do público,2,,Pergunta legível e espaço para fala,rascunho
+anatomy,2,Conceitos,Peça por peça,O que permite ao agente trabalhar?,0,Mostrar estrutura completa,diagrama SVG,Apresentar o conjunto,3,,Diagrama inteiro sem sobreposição,rascunho
+anatomy,2,Conceitos,Peça por peça,O que permite ao agente trabalhar?,1,Destacar ferramentas e consequência,diagrama SVG,Explicar uma função por vez,0,,Voltar restaura o conjunto,rascunho

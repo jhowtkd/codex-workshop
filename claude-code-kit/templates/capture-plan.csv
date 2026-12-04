@@ -1,0 +1,4 @@
+id,resource,screen,required_state,framing,purpose,privacy_check,date,app_version,status,file
+overview,Interface,Tela geral,Projeto neutro aberto,Janela do aplicativo,Localizar conversa e ferramentas,Sem clientes ou contatos,,,pendente,
+models,Modelos,Seletor de modelo,Menu aberto,Controle ampliado,Explicar escolha e esforço,Sem histórico pessoal,,,pendente,
+review,Verificação,Resultado de revisão,Caso neutro concluído,Problema e correção,Mostrar evidência conferível,Sem arquivos externos,,,pendente,

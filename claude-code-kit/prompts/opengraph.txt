@@ -1,0 +1,10 @@
+Use case: ads-marketing.
+Asset type: finished horizontal Open Graph cover for a live workshop.
+Use the reference only for the spatial material and lighting style. Near-black #08090b background, one dark planet with brushed-silver orbital rings on the right, restrained lime #d7ff63 rim and subtle ice-blue reflections. Keep the left half clean for large off-white typography. Safe inset of about 5% on all text. The title must remain readable as a small link preview.
+Text, verbatim:
+Small top-left wordmark: "conteúdo"
+Very large title: "Codex"
+Subtitle on two lines: "anatomia de" / "um agente"
+Bottom-left caption: "Do pedido à entrega."
+Discreet bottom-right label: "WORKSHOP"
+No devices, mockup frames, product screenshots, people, client logos, extra copy, buttons or watermark. Output the final flat composition with an opaque background. Preserve Portuguese spelling and accents exactly.

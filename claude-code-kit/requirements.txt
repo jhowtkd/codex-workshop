@@ -1,0 +1,4 @@
+# Install inside the project's virtual environment.
+# After installation, pin the validated versions with pip freeze if a lock is required.
+openai>=2.0.0
+Pillow>=10.4.0

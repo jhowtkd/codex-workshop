@@ -242,3 +242,9 @@ Na cópia do GitHub, arquivos gerados ou temporários, como `dist/`, arquivos ZI
 O `index.html` contém Open Graph, Twitter Card de imagem grande, descrição e URL canônica. A capa está em `assets/opengraph/codex-workshop-20261204.png` (1733 × 908 pixels) e acompanha o build. O prompt de criação está em `image-prompts-opengraph.md`.
 
 As URLs dos metadados são absolutas e apontam para a publicação original. Ao hospedar em outro domínio, atualize `canonical`, `og:url`, `og:image`, `og:image:secure_url` e `twitter:image`. Quando trocar a imagem, use um novo nome de arquivo e atualize suas dimensões e texto alternativo. Os aplicativos de compartilhamento podem manter a prévia anterior em cache.
+
+## Reproduzir o processo no Claude Code
+
+O [kit para Claude Code](claude-code-kit/README.md) documenta o processo desta apresentação e inclui seis skills, instruções de projeto, prompts originais e reutilizáveis, modelos de briefing/storyboard, exemplos MCP e scripts de geração/edição de imagens com validação de alpha. O pacote foi preparado em 4/12/2026 e distingue o trabalho histórico da adaptação nova para Claude Code.
+
+Comece por `claude-code-kit/README.md`. Configuração e testes no ambiente do usuário estão descritos em `claude-code-kit/docs/VALIDACAO.md`. As configurações são exemplos; nenhum conector é instalado automaticamente.
