@@ -236,3 +236,9 @@ O repositório guarda o código fonte. A pasta `dist/` é reproduzida pelo build
 O material contém imagens e capturas fornecidas pelo apresentador. Este repositório permanece privado. O controle de acesso da publicação original é fornecido pelo Sites; outra hospedagem precisa ter seu próprio controle de acesso.
 
 Na cópia do GitHub, arquivos gerados ou temporários, como `dist/`, arquivos ZIP/TAR de entrega, caches Python e arquivos do sistema operacional, ficam fora do versionamento. A configuração `.openai/hosting.json` é específica da publicação no Sites e também fica fora dessa cópia.
+
+### Compartilhamento do link
+
+O `index.html` contém Open Graph, Twitter Card de imagem grande, descrição e URL canônica. A capa está em `assets/opengraph/codex-workshop-20261204.png` (1733 × 908 pixels) e acompanha o build. O prompt de criação está em `image-prompts-opengraph.md`.
+
+As URLs dos metadados são absolutas e apontam para a publicação original. Ao hospedar em outro domínio, atualize `canonical`, `og:url`, `og:image`, `og:image:secure_url` e `twitter:image`. Quando trocar a imagem, use um novo nome de arquivo e atualize suas dimensões e texto alternativo. Os aplicativos de compartilhamento podem manter a prévia anterior em cache.
